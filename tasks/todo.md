@@ -104,6 +104,25 @@ tests/ ou __tests__/   tests Jest
 
 ---
 
+# Correctifs responsive (21/12/2026)
+
+Constat (capture à ~760 px) : le menu desktop s'affiche dès `md` dans une pilule à 50 % trop étroite, le nom et « Stack Tech » passent sur deux lignes, les réseaux et le bouton de thème (en `absolute right-20`) chevauchent la navbar, et une barre de défilement horizontale apparaît. Le hero passe en deux colonnes trop tôt.
+
+- [x] Navbar : menu desktop à partir de `lg`, pilule `w-fit` sans retour à la ligne, réseaux et thème dans le flux (plus d'`absolute`)
+- [x] Hero : contenu dans le flux (plus d'`absolute inset-0`), deux colonnes à partir de `lg`
+- [x] Vérifier 375 / 768 / 1024 / 1440 px, clair et sombre, sans défilement horizontal
+- [x] Envoyer les rendus dans Figma pour validation avant le push
+
+## Bilan (21/12/2026)
+
+- Navbar : menu complet à partir de `lg` (1024 px), burger en dessous. La pilule s'ajuste à son contenu. Les réseaux et le bouton de thème desktop sont rendus par `NavBar` à côté de la pilule : le seuil desktop n'est défini que dans ce composant.
+- Hero : contenu dans le flux (`flex-1`) au lieu de `absolute inset-0`, deux colonnes à partir de `lg`.
+- Vérifié : 375, 765, 768, 1024, 1280 et 1440 px, thèmes clair et sombre, menu burger, aucun défilement horizontal. `yarn lint`, `yarn typecheck`, `yarn test`, `yarn build`.
+- /simplify : `relative` inutile retiré, réseaux et thème regroupés dans `NavBar`. /security-review : aucune vulnérabilité.
+- Rendu avant/après validé par Matteo dans Figma.
+
+---
+
 # Thème « Minuit » (accord avec la photo de profil) — 21/12/2026
 
 Branche `feat/theme-minuit`, dans le worktree `.claude/worktrees/feat-theme-minuit`.
@@ -130,6 +149,5 @@ Branche `feat/theme-minuit`, dans le worktree `.claude/worktrees/feat-theme-minu
 - /simplify : `submit` sombre pointe sur `var(--color-accent)`. Les particules lisent `--color-accent` à l'exécution (une seule source de vérité) via `paint.color`. L'ancien `particles.color` était ignoré par la v4 : les particules étaient blanches dans les deux thèmes.
 
 **Remarqué, hors périmètre**
-- À 1024 px, le lien « Contact » de la navbar chevauche l'icône GitHub (problème de mise en page existant, pas de couleur).
 - Vers 756 px, un `h3` de la section Stack déborde de 4 px (défilement horizontal).
 - `placeholder:text-gray-400`, `text-gray-300` (Projects) et `scrollbar-thumb-gray-600` restent des gris neutres non liés aux tokens.
