@@ -1,0 +1,70 @@
+import type { IconType } from "react-icons";
+
+export type Theme = "light" | "dark";
+
+/** Image unique, ou une image par thème. */
+export type ThemedImageSource = string | Record<Theme, string>;
+
+export interface NavLink {
+  href: `#${string}`;
+  label: string;
+}
+
+export interface SocialLink {
+  label: string;
+  href: string;
+  icon: IconType;
+}
+
+export interface Skill {
+  name: string;
+  icon: IconType;
+  /** Classes en plus pour l'icône (ex. pastille de fond pour Expo). */
+  iconClassName?: string;
+}
+
+export interface SkillCategory {
+  name: string;
+  skills: Skill[];
+}
+
+export interface ProjectLinks {
+  repo?: string;
+  repoFront?: string;
+  repoBack?: string;
+  site?: string;
+}
+
+export interface TeamMember {
+  name: string;
+  linkedin: string;
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  image: ThemedImageSource;
+  details: string[];
+  stack: string[];
+  links: ProjectLinks;
+  team?: TeamMember[];
+  /** Avertissement affiché sur l'image dans la modale. */
+  warning?: { title: string; message: string };
+  year: string;
+}
+
+export interface Experience {
+  title: string;
+  company: string;
+  logo: string;
+  preview: string;
+  period: string;
+  tasks: string[];
+  stack: string;
+  url: string;
+}
+
+export interface ExperienceCategory {
+  name: string;
+  experiences: Experience[];
+}
