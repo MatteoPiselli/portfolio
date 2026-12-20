@@ -1,8 +1,6 @@
 import Image from "next/image";
 import { mernStack } from "@/data/site";
 import NavBar from "@/components/layout/NavBar";
-import SocialLinks from "@/components/ui/SocialLinks";
-import ThemeToggle from "@/components/ui/ThemeToggle";
 
 // Position de chaque icône sur l'orbite : haut, droite, bas, gauche
 const orbitPositions = [
@@ -21,22 +19,18 @@ function listSeparator(index: number, length: number) {
 export default function Hero() {
   return (
     // overflow-x-clip : en tournant, les coins du conteneur d'orbite dépassent et créaient un défilement horizontal
-    <header className="relative min-h-screen w-full overflow-x-clip bg-linear-to-b bg-fade">
+    <header className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-linear-to-b bg-fade">
       {/* Navigation */}
-      <div className="mt-12 flex items-center justify-center">
+      <div className="relative z-20 mt-12 px-6">
         <NavBar />
-        <div className="absolute right-20 z-20 hidden items-center space-x-4 md:flex">
-          <SocialLinks />
-          <ThemeToggle />
-        </div>
       </div>
 
       {/* À propos */}
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-6">
-        <div className="flex w-full max-w-4xl flex-col items-center gap-8 text-main md:flex-row">
-          <div className="flex-1 text-center md:text-left">
-            <h1 className="mt-16 mb-4 text-2xl font-bold md:mt-0 md:text-3xl">
-              Développeur Full Stack <br className="md:hidden" />
+      <div className="relative z-10 flex flex-1 items-center justify-center px-6 py-16">
+        <div className="flex w-full max-w-5xl flex-col items-center gap-12 text-main lg:flex-row">
+          <div className="max-w-2xl flex-1 text-center lg:text-left">
+            <h1 className="mb-4 text-2xl font-bold sm:text-3xl">
+              Développeur Full Stack <br className="sm:hidden" />
               {mernStack.map(({ letter, color }) => (
                 <span key={letter} style={{ color }}>
                   {letter}
@@ -71,7 +65,7 @@ export default function Hero() {
           </div>
 
           {/* Photo et icônes en orbite */}
-          <div className="relative flex h-[280px] w-[280px] items-center justify-center">
+          <div className="relative flex h-[280px] w-[280px] shrink-0 items-center justify-center">
             <div className="absolute inset-0 animate-spin-slow" aria-hidden>
               {mernStack.map(({ letter, color, icon: Icon }, index) => (
                 <div key={letter} className={`absolute ${orbitPositions[index]}`}>
