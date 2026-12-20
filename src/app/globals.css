@@ -1,0 +1,119 @@
+@import "tailwindcss";
+@plugin "tailwind-scrollbar";
+
+/* Le mode sombre suit l'attribut data-theme posé sur <html> */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* Couleurs du thème clair, exposées comme utilitaires Tailwind : bg-card, text-main, border-line… */
+@theme {
+  --color-body: #fff;
+  --color-surface: #f5f5f5;
+  --color-input: #f9f9f9;
+  --color-submit: #232526;
+  --color-inverse: #e0e0e0;
+  --color-nav: #f0f0f0;
+  --color-card: #d9d9d9;
+  --color-badge: #e8e8e8;
+  --color-learn-hover: #cecece;
+  --color-main: #202020;
+  --color-main-inverse: #fff;
+  --color-secondary: #646464;
+  --color-hover: #8d8d8d;
+  --color-line: #000;
+  --color-input-border: #e0e0e0;
+  --color-input-focus: #cecece;
+  --color-link: #2563eb;
+  --color-danger: #dc2626;
+  --color-success: #16a34a;
+  --color-submit-hover: #4a4a4a;
+}
+
+@theme inline {
+  --font-sans: var(--font-b612-mono), monospace;
+  --font-heading: var(--font-quattrocento), sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+/* Thème sombre : on ne redéfinit que les valeurs */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-body: #000;
+  --color-surface: #232526;
+  --color-input: #222;
+  --color-submit: #f5f5f5;
+  --color-inverse: #313131;
+  --color-nav: #222;
+  --color-card: #191919;
+  --color-badge: #313131;
+  --color-learn-hover: #484848;
+  --color-main: #eee;
+  --color-main-inverse: #000;
+  --color-secondary: #b4b4b4;
+  --color-hover: #a1a1a1;
+  --color-line: #fff;
+  --color-input-border: #3a3a3a;
+  --color-input-focus: #484848;
+  --color-link: #60a5fa;
+  --color-danger: #f87171;
+  --color-success: #15803d;
+  --color-submit-hover: #cfcfcf;
+}
+
+/* Dégradé de fond des sections (avec bg-linear-to-b ou bg-linear-to-t) */
+@utility bg-fade {
+  @apply from-body via-body to-surface;
+}
+
+/* Barre de défilement discrète des zones scrollables */
+@utility scrollbar-subtle {
+  @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-gray-600;
+}
+
+@theme {
+  --animate-spin-slow: spin 40s linear infinite;
+  --animate-spin-reverse: spin-reverse 40s linear infinite;
+  --animate-fade-in: fade-in 0.6s ease-out both;
+
+  @keyframes spin-reverse {
+    to {
+      transform: rotate(-360deg);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-body font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  button {
+    cursor: pointer;
+  }
+}
