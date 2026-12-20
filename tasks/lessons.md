@@ -3,6 +3,8 @@
 ## Documentation des bibliothèques
 - **Context7 peut renvoyer la doc d'une version majeure précédente.** Pour @tsparticles/react, il a donné l'API v3 (`initParticlesEngine`), alors que la v4 installée utilise `ParticlesProvider`.
   Règle : après une montée de version majeure, vérifier les types installés (`node_modules/<paquet>/*.d.ts`) avant d'écrire le code, et lancer `yarn typecheck` tout de suite.
+- **Le typecheck ne suffit pas quand le type a une signature d'index.** tsParticles v4 a `[name: string]: unknown` dans `IParticlesOptions` : `particles.color` (API v3) passait sans erreur mais était ignoré, et les particules restaient blanches (`#fff`) dans les deux thèmes. En v4, la couleur va dans `particles.paint.color`.
+  Règle : pour une option de bibliothèque, vérifier la valeur effective à l'exécution (ici `tsParticles.items[0].actualOptions`), pas seulement la compilation.
 
 ## Next.js App Router
 - Un composant serveur (ex. `layout.tsx`) ne peut pas importer de valeurs depuis un module `"use client"` : il reçoit des références client, pas les valeurs.
@@ -11,6 +13,8 @@
 ## Environnement
 - La machine a Node 22.14 : ESLint 10 exige Node ≥ 22.18 et refuse de s'installer.
   Règle : vérifier le champ `engines` des dépendances avant une montée de version majeure.
+- Un nouveau worktree n'a ni `node_modules` ni `.env.local` (ignoré par git) : la page plante (Formspree sans ID, erreur 500).
+  Règle : dans un worktree, lancer `yarn install --frozen-lockfile` et copier `.env.local` depuis le dépôt principal avant de démarrer le serveur. Le port 3001 peut déjà être pris par une autre session.
 
 ## Vérification visuelle
 - Après une modification à chaud, une mesure de mise en page (`scrollWidth`…) peut être périmée.
