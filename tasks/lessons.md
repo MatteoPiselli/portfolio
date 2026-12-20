@@ -19,3 +19,7 @@
 ## Communication
 - Matteo veut **toutes** les réponses en français, y compris les rapports de skills (/security-review, /simplify) et les récapitulatifs, même quand le prompt du skill est en anglais.
   Règle : toujours écrire en français et commencer chaque réponse par « Matteo ».
+
+## Git et PR
+- J'ai poussé un commit sur une branche dont la PR venait d'être fusionnée : le commit n'arrivait plus dans `main`.
+  Règle : vérifier l'état de la PR (`gh pr view --json state`) dans une commande séparée, *avant* de committer ou pousser. Si elle est fusionnée, repartir d'une nouvelle branche créée depuis `origin/main`.

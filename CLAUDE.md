@@ -11,10 +11,10 @@
 - Une tâche par sous-agent pour une exécution ciblée
 
 ### 3. Boucle d'auto-amélioration
-- Après TOUTE correction de l'utilisateur : mettre à jour `backend/tasks/lessons.md` ou `frontend/tasks/lessons.md` (selon la partie concernée) avec le schéma en cause
+- Après TOUTE correction de l'utilisateur : mettre à jour `tasks/lessons.md` avec le schéma en cause
 - Écrire pour soi-même des règles qui empêchent de refaire la même erreur
 - Itérer sans relâche sur ces leçons jusqu'à ce que le taux d'erreur baisse
-- Relire les leçons au début de chaque session pour le projet concerné
+- Relire `tasks/lessons.md` au début de chaque session
 
 ### 4. Vérifier avant de terminer
 - Ne jamais marquer une tâche comme terminée sans avoir prouvé qu'elle fonctionne
@@ -38,10 +38,10 @@
 
 1. **Planifier d'abord** : écrire le plan dans `tasks/todo.md` avec des éléments à cocher
 2. **Valider le plan** : faire un point avant de commencer l'implémentation
-3. **Suivre l'avancement** : cocher les éléments au fur et à mesure
-4. **Expliquer les changements** : résumé de haut niveau à chaque étape
-5. **Documenter les résultats** : ajouter une section de bilan dans le `todo.md` de chaque partie touchée
-6. **Capitaliser les leçons** : mettre à jour le `lessons.md` de la partie concernée après chaque correction
+3. **Worktree** : toujours travail en session différente, chaque fonctionnalité doit être séparée. Et donc créer un worktree pour ne pas interférer avec d'autres sessions.
+4. **Suivre l'avancement** : cocher les éléments au fur et à mesure
+5. **Expliquer les changements** : résumé de haut niveau à chaque étape
+6. **Documenter les résultats** : ajouter une section de bilan dans `tasks/todo.md`
 
 ## Règles
 - Commence chaque réponse par mon prénom.
@@ -51,8 +51,8 @@
 - Toujours tester l'app avant de pousser ou d'ouvrir une PR.
 
 ## Stack technique
-- Frontend : React Native / Expo / TypeScript / Tailwind CSS (NativeWind)
+- Frontend : Next.js (App Router) / React / TypeScript / Tailwind CSS (versions : voir `package.json`)
 - Design UI / UX : Figma
-- Tests : Jest
+- Tests : Jest + Testing Library
 - Dépendances : yarn
-- Documentation : toujours consulter Context7 avant d'écrire du code, de la configuration ou des commandes qui utilisent une bibliothèque, en passant la version du `package.json` concerné (`frontend/` ou `backend/`). Si Context7 est indisponible, consulter la doc officielle de la version installée. Ne jamais y envoyer de secrets ni de code du projet.
+- Documentation : toujours consulter Context7 avant d'écrire du code, de la configuration ou des commandes qui utilisent une bibliothèque, en passant la version indiquée dans le `package.json` à la racine. Si Context7 est indisponible, consulter la doc officielle de la version installée. Ne jamais y envoyer de secrets ni de code du projet.
