@@ -83,7 +83,7 @@ export default function Hero() {
             </div>
             <div className="relative z-10 h-[200px] w-[200px] overflow-hidden rounded-full shadow-lg">
               <Image
-                src="/portrait.jpg"
+                src="/portrait.webp"
                 alt="Portrait de Matteo Piselli"
                 fill
                 sizes="200px"
