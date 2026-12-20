@@ -4,28 +4,30 @@
 /* Le mode sombre suit l'attribut data-theme posé sur <html> */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* Couleurs du thème clair, exposées comme utilitaires Tailwind : bg-card, text-main, border-line… */
+/* Thème « Minuit » : gris bleu nuit + un accent bleu électrique accordé à la photo.
+   Couleurs du thème clair, exposées comme utilitaires Tailwind : bg-card, text-main, border-line… */
 @theme {
-  --color-body: #fff;
-  --color-surface: #f5f5f5;
-  --color-input: #f9f9f9;
-  --color-submit: #232526;
-  --color-inverse: #e0e0e0;
-  --color-nav: #f0f0f0;
-  --color-card: #d9d9d9;
-  --color-badge: #e8e8e8;
-  --color-learn-hover: #cecece;
-  --color-main: #202020;
+  --color-body: #f6f8fc;
+  --color-surface: #e9eef6;
+  --color-input: #f2f5fa;
+  --color-submit: #0b1a33;
+  --color-inverse: #dbe3ef;
+  --color-nav: #edf1f7;
+  --color-card: #dde5f0;
+  --color-badge: #e3eaf4;
+  --color-learn-hover: #c9d6e8;
+  --color-main: #0b1424;
   --color-main-inverse: #fff;
-  --color-secondary: #646464;
-  --color-hover: #8d8d8d;
-  --color-line: #000;
-  --color-input-border: #e0e0e0;
-  --color-input-focus: #cecece;
-  --color-link: #2563eb;
+  --color-secondary: #4a5b75;
+  --color-hover: #5d7190;
+  --color-line: #0b1424;
+  --color-input-border: #d3dceb;
+  --color-input-focus: #9db8e0;
+  --color-accent: #1a6fe0;
+  --color-link: #1a62c9;
   --color-danger: #dc2626;
   --color-success: #16a34a;
-  --color-submit-hover: #4a4a4a;
+  --color-submit-hover: #1e3a66;
 }
 
 @theme inline {
@@ -40,26 +42,27 @@
 /* Thème sombre : on ne redéfinit que les valeurs */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-body: #000;
-  --color-surface: #232526;
-  --color-input: #222;
-  --color-submit: #f5f5f5;
-  --color-inverse: #313131;
-  --color-nav: #222;
-  --color-card: #191919;
-  --color-badge: #313131;
-  --color-learn-hover: #484848;
-  --color-main: #eee;
-  --color-main-inverse: #000;
-  --color-secondary: #b4b4b4;
-  --color-hover: #a1a1a1;
-  --color-line: #fff;
-  --color-input-border: #3a3a3a;
-  --color-input-focus: #484848;
-  --color-link: #60a5fa;
+  --color-body: #060a14;
+  --color-surface: #0f1a2e;
+  --color-input: #0e1729;
+  --color-submit: var(--color-accent);
+  --color-inverse: #16223a;
+  --color-nav: #0a1222;
+  --color-card: #0d1628;
+  --color-badge: #15233d;
+  --color-learn-hover: #1e3354;
+  --color-main: #e6edf7;
+  --color-main-inverse: #060a14;
+  --color-secondary: #8fa3bf;
+  --color-hover: #6b86ad;
+  --color-line: #cfe0ff;
+  --color-input-border: #1c2b45;
+  --color-input-focus: #2f6fd6;
+  --color-accent: #3b9eff;
+  --color-link: #5aa9ff;
   --color-danger: #f87171;
   --color-success: #15803d;
-  --color-submit-hover: #cfcfcf;
+  --color-submit-hover: #6db6ff;
 }
 
 /* Dégradé de fond des sections (avec bg-linear-to-b ou bg-linear-to-t) */

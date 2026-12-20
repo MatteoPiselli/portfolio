@@ -120,3 +120,34 @@ Constat (capture à ~760 px) : le menu desktop s'affiche dès `md` dans une pilu
 - Vérifié : 375, 765, 768, 1024, 1280 et 1440 px, thèmes clair et sombre, menu burger, aucun défilement horizontal. `yarn lint`, `yarn typecheck`, `yarn test`, `yarn build`.
 - /simplify : `relative` inutile retiré, réseaux et thème regroupés dans `NavBar`. /security-review : aucune vulnérabilité.
 - Rendu avant/après validé par Matteo dans Figma.
+
+---
+
+# Thème « Minuit » (accord avec la photo de profil) — 21/12/2026
+
+Branche `feat/theme-minuit`, dans le worktree `.claude/worktrees/feat-theme-minuit`.
+
+- [x] Remplacer les gris neutres par des gris bleu nuit dans `globals.css` (clair et sombre), sans renommer les tokens
+- [x] Ajouter un token `accent` (sombre `#3b9eff`, clair `#1a6fe0`)
+- [x] Appliquer l'accent : bouton Envoyer (sombre), liens, focus des champs, contour de la photo, particules
+- [x] Vérifier les contrastes WCAG AA des paires texte/fond
+- [x] `yarn typecheck`, `yarn lint`, `yarn test`, `yarn build`
+- [x] Vérification visuelle en sombre et en clair, desktop et mobile
+
+## Bilan (21/12/2026)
+
+**Fait**
+- Gris neutres remplacés par des gris bleu nuit (fond sombre `#060a14`, fond clair `#f6f8fc`), noms de tokens inchangés.
+- Nouveau token `accent` : contour de la photo et particules ; bouton Envoyer en bleu en sombre, liens et focus teintés.
+- `hover` clair assombri (`#5d7190`) pour passer l'AA, l'ancien gris était à 3,3:1.
+
+**Vérifié**
+- Contrastes texte/fond ≥ 4,5:1 sur toutes les paires (body, card, surface, badge, bouton).
+- `yarn typecheck`, `yarn lint`, `yarn test` (34), `yarn build`.
+- Navigateur : sombre et clair, desktop 1024 px et mobile 375 px, aucune erreur console liée au thème.
+
+- /simplify : `submit` sombre pointe sur `var(--color-accent)`. Les particules lisent `--color-accent` à l'exécution (une seule source de vérité) via `paint.color`. L'ancien `particles.color` était ignoré par la v4 : les particules étaient blanches dans les deux thèmes.
+
+**Remarqué, hors périmètre**
+- Vers 756 px, un `h3` de la section Stack déborde de 4 px (défilement horizontal).
+- `placeholder:text-gray-400`, `text-gray-300` (Projects) et `scrollbar-thumb-gray-600` restent des gris neutres non liés aux tokens.
