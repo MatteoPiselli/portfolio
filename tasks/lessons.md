@@ -1,0 +1,21 @@
+# Leçons
+
+## Documentation des bibliothèques
+- **Context7 peut renvoyer la doc d'une version majeure précédente.** Pour @tsparticles/react, il a donné l'API v3 (`initParticlesEngine`), alors que la v4 installée utilise `ParticlesProvider`.
+  Règle : après une montée de version majeure, vérifier les types installés (`node_modules/<paquet>/*.d.ts`) avant d'écrire le code, et lancer `yarn typecheck` tout de suite.
+
+## Next.js App Router
+- Un composant serveur (ex. `layout.tsx`) ne peut pas importer de valeurs depuis un module `"use client"` : il reçoit des références client, pas les valeurs.
+  Règle : les constantes partagées vont dans `src/lib/` (sans `"use client"`), et les hooks les importent.
+
+## Environnement
+- La machine a Node 22.14 : ESLint 10 exige Node ≥ 22.18 et refuse de s'installer.
+  Règle : vérifier le champ `engines` des dépendances avant une montée de version majeure.
+
+## Vérification visuelle
+- Après une modification à chaud, une mesure de mise en page (`scrollWidth`…) peut être périmée.
+  Règle : recharger la page avant de conclure, et échantillonner plusieurs fois s'il y a des animations (un élément qui tourne change de boîte englobante).
+
+## Communication
+- Matteo veut **toutes** les réponses en français, y compris les rapports de skills (/security-review, /simplify) et les récapitulatifs, même quand le prompt du skill est en anglais.
+  Règle : toujours écrire en français et commencer chaque réponse par « Matteo ».
