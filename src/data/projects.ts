@@ -11,7 +11,7 @@ export const projects: Project[] = [
     summary: "Application mobile pour gérer sa collection de mangas.",
     highlights: [
       "Ajout des tomes par recherche de série ou par scan du code-barres ISBN, avec suivi de la lecture.",
-      "Développement d'une API REST en Node.js/Express, avec une mise à jour chaque nuit par GitHub Actions.",
+      "API REST en Node.js/Express, avec une mise à jour chaque nuit par GitHub Actions.",
       "Création de l'interface en React Native avec Expo, TypeScript et NativeWind, avec connexion par Face ID.",
       "Partage de la collection avec ses amis par pseudo ou QR code, en lecture seule ou modifiable.",
     ],
@@ -120,8 +120,7 @@ export const projects: Project[] = [
     summary: "Le site que vous consultez, en Next.js avec l'App Router.",
     highlights: [
       "Pages en TypeScript, styles en Tailwind CSS, mise en page responsive.",
-      "Thème clair et thème sombre, sans flash au chargement.",
-      "Texte principal et secondaire à un contraste d'au moins 7:1 dans les deux thèmes.",
+      "Thème clair et thème sombre.",
       "Formulaire de contact envoyé par Formspree, champs validés côté client par des regex.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Formspree", "Jest"],
