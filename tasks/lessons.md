@@ -37,3 +37,7 @@
 ## Git et PR
 - J'ai poussé un commit sur une branche dont la PR venait d'être fusionnée : le commit n'arrivait plus dans `main`.
   Règle : vérifier l'état de la PR (`gh pr view --json state`) dans une commande séparée, *avant* de committer ou pousser. Si elle est fusionnée, repartir d'une nouvelle branche créée depuis `origin/main`.
+
+## Visuels de projets
+- J'ai posé le logo de Kollek sur un fond blanc neutre : Matteo l'a refusé, le fond ne correspondait pas au thème de l'app.
+  Règle : l'aperçu d'un projet reprend le design system du projet (couleurs de fond, encre, règles du mode sombre), lu dans ses tokens. Pour Kollek, Matteo préfère la version claire de l'app dans les deux thèmes du portfolio : demander avant de faire une variante sombre.

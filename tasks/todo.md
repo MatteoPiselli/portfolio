@@ -307,7 +307,7 @@ Comparé à deux options dans des worktrees séparés : Radix slate tel quel (gr
 
 Les deux dépôts Kollek sont privés : le lien du projet est une vidéo de démo, comme pour Unimap+. L'aperçu est le logo Kollek sur fond blanc.
 
-- [x] Image `public/projets/kollek.png` en 2:1 (1400 × 700) : logo de `kollek-frontend/assets/brand/logo-kollek.png` centré sur fond blanc
+- [x] Aperçu `public/projets/kollek.png` en 2:1 (1400 × 700) : logotype rendu d'après les tokens de Kollek (`src/theme/tokens.json`), fond crème `#FFF8E1`, le même dans les deux thèmes du portfolio
 - [x] Entrée `kollek` dans `src/data/projects.ts`, en tête de liste (projet le plus récent, 2026), sans `domain` (affiche « Application mobile »)
 - [x] Textes : résumé et points clés relus avec /humaniser (deux énumérations en trois temps coupées)
 - [x] Lien `site` : URL de la vidéo de démo fournie par Matteo
@@ -317,8 +317,10 @@ Les deux dépôts Kollek sont privés : le lien du projet est une vidéo de dém
 
 ## Bilan
 
-- Le logo d'origine a une marge à droite : il est rogné avant d'être centré, à sa taille native (855 px) pour rester net
+- Premier aperçu sur fond blanc refusé par Matteo : il ne reprenait pas le thème de Kollek. Une version sombre (fond `#141311`) a été essayée, puis retirée à la demande de Matteo : la version claire sert dans les deux thèmes
+- Les PNG sont générés avec @resvg/resvg-js et la police Outfit de kollek-frontend, comme `assets/brand/generate.js`. À regénérer si les tokens de Kollek changent
 - Le test des modales repère SummonerFinder et Unimap+ par leur titre dans leur carte, plus par leur position dans la grille
 - Vérifié : lint, typecheck, 37 tests, build, carte et modale dans les deux thèmes, aucune erreur dans la console, vidéo Cloudinary en 200
 - /simplify : test ciblé par carte. Ignoré : sous-titre sans nombres (le fait exact est voulu), libellé « Démo » au lieu de « Site » (même choix que pour Unimap+)
 - /security-review : aucune vulnérabilité
+- /simplify (aperçu crème) : rien à corriger. Ignoré : logo transparent sur le fond de la carte, qui reprendrait le fond du portfolio et pas celui de Kollek
