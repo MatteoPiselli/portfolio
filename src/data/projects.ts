@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "Interface développée en React Native/Expo, intégration de Google Maps.",
       "Authentification sécurisée avec JWT, API REST en Node.js/Express.js.",
       "Stockage des données dans Redux et MongoDB.",
-      "Projet mené en méthodologie Agile, travail en équipe avec répartition claire des rôles, une communication continue, et l'utilisation de Git pour la gestion de version.",
+      "Projet mené en Agile à quatre développeurs. Le code est versionné avec Git.",
     ],
     team: [
       { name: "Matteo", linkedin: "https://www.linkedin.com/in/matteo-piselli/" },
