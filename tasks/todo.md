@@ -324,3 +324,18 @@ Les deux dépôts Kollek sont privés : le lien du projet est une vidéo de dém
 - /simplify : test ciblé par carte. Ignoré : sous-titre sans nombres (le fait exact est voulu), libellé « Démo » au lieu de « Site » (même choix que pour Unimap+)
 - /security-review : aucune vulnérabilité
 - /simplify (aperçu crème) : rien à corriger. Ignoré : logo transparent sur le fond de la carte, qui reprendrait le fond du portfolio et pas celui de Kollek
+
+# Grille des projets en 2 × 2 (21/12/2026)
+
+Avec quatre projets sur trois colonnes, Portfolio v2 restait seul sur sa ligne.
+
+- [x] Grille à deux colonnes dès 768 px, sans troisième colonne (cartes d'environ 476 px dans `max-w-5xl`)
+- [x] `sizes` des aperçus ajusté à 476 px sur grand écran
+- [x] Textes et stack de Kollek revus par Matteo (scan ISBN, mise à jour nocturne par GitHub Actions, Vitest, Supertest, Vercel)
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié sur ordinateur et sur mobile
+
+## Bilan
+
+- Cartes de 476 px à 1280 px de large (image servie en 640 px), une colonne de 327 px sur mobile, sans débordement horizontal
+- /simplify : rien à corriger. /security-review : aucune vulnérabilité
