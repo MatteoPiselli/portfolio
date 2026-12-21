@@ -369,3 +369,16 @@ Kollek et Unimap+ n'ont pas de site en ligne : leur lien « Site » ouvrait une 
 ## Bilan
 
 - /simplify : `ProjectLinkItem` n'est plus exporté. /security-review : aucune vulnérabilité
+
+# Nouvelle démo Unimap+ (21/12/2026)
+
+L'ancienne vidéo montrait de vraies positions GPS. La nouvelle est reconstituée en Remotion sur une ville et des données fictives.
+
+- [x] Lien `links.demo` d'Unimap+ : nouvelle vidéo Cloudinary, avec `f_auto,q_auto` comme Kollek
+- [x] Vignette `public/projets/unimap.png` : écran d'ouverture de la vidéo, 1400 × 700 comme Kollek (110 Ko au lieu de 687 Ko)
+- [x] Lint, typecheck, 38 tests, build
+- [x] Rendu vérifié : nouvelle vignette sur la carte, bouton « Démo » vers la nouvelle vidéo (réponse 200, video/mp4)
+
+## Bilan
+
+- /simplify : rien à corriger. /security-review : aucune vulnérabilité
