@@ -37,7 +37,9 @@ export default function Hero() {
                 src="/portrait.webp"
                 alt="Portrait de Matteo Piselli devant ses écrans de code"
                 fill
-                sizes="(min-width: 432px) 384px, calc(100vw - 48px)"
+                // Photo carrée dans un cadre 4:5 : recadrée, elle est rendue à la hauteur du cadre (1,25 × sa largeur)
+                sizes="(min-width: 432px) 480px, calc((100vw - 48px) * 1.25)"
+                quality={90}
                 priority
                 className="object-cover"
               />

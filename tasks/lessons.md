@@ -20,6 +20,10 @@
 - `preview_start` lit le `.claude/launch.json` du dépôt principal, pas celui du worktree. Si le port 3001 est pris, la page servie est celle de `main`, sans aucune erreur.
   Règle : vérifier qu'un changement visible apparaît bien (ex. un titre nouveau) avant de juger le rendu. Pour un worktree, ajouter une config temporaire `yarn --cwd <worktree> next dev -p 3002` au launch.json principal, puis la retirer dès le serveur lancé.
 
+## Images
+- J'ai réglé `sizes` du portrait sur la largeur de son cadre (384 px). La photo est carrée dans un cadre 4:5 avec `object-cover` : elle est rendue à la hauteur du cadre (478 px). Next servait une image de 384 px agrandie, donc floue.
+  Règle : avec `object-cover` et un ratio d'image différent du cadre, `sizes` doit décrire la taille de l'image rendue, pas celle du cadre. Vérifier dans le navigateur que la largeur de `currentSrc` est au moins égale à la plus grande dimension affichée × `devicePixelRatio`.
+
 ## Vérification visuelle
 - Après une modification à chaud, une mesure de mise en page (`scrollWidth`…) peut être périmée.
   Règle : recharger la page avant de conclure, et échantillonner plusieurs fois s'il y a des animations (un élément qui tourne change de boîte englobante).
