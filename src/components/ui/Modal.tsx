@@ -27,7 +27,7 @@ export default function Modal({ title, onClose, children }: ModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-scrim/70 p-4"
       onClick={(event) => event.target === event.currentTarget && onClose()}
     >
       <div

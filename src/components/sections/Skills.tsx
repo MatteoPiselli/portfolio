@@ -5,7 +5,7 @@ export default function Skills() {
   return (
     <section
       id="skills"
-      className="flex min-h-screen w-full items-center justify-center bg-surface"
+      className="flex min-h-screen w-full items-center justify-center bg-surface px-4"
     >
       <div className="relative z-10 flex flex-col items-center justify-center text-main">
         <SectionHeader
@@ -15,7 +15,7 @@ export default function Skills() {
         <div className="mt-24 grid w-full max-w-6xl grid-cols-1 gap-16 md:grid-cols-3 2xl:max-w-7xl 2xl:grid-cols-6 2xl:gap-8">
           {skillCategories.map(({ name, skills }) => (
             <div key={name} className="flex min-w-[170px] flex-col items-center">
-              <h3 className="mb-12 text-xl font-bold md:ml-2 md:w-full md:text-left">
+              <h3 className="mb-12 text-xl font-bold md:w-full md:pl-2 md:text-left">
                 {name}
               </h3>
               <ul className="flex flex-col gap-8 text-4xl text-secondary md:w-full">
