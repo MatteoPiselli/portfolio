@@ -302,3 +302,23 @@ Comparé à deux options dans des worktrees séparés : Radix slate tel quel (gr
 | Placeholder (10) | 4,7:1 | 5,6:1 |
 | Bordure de champ (8) | 3,1:1 | 3,2:1 |
 | Accent / succès / erreur | 6,9 / 7,1 / 6,5:1 | 8,2 / 9,1 / 7,2:1 |
+
+# Projet Kollek dans la section Projets (21/12/2026)
+
+Les deux dépôts Kollek sont privés : le lien du projet est une vidéo de démo, comme pour Unimap+. L'aperçu est le logo Kollek sur fond blanc.
+
+- [x] Image `public/projets/kollek.png` en 2:1 (1400 × 700) : logo de `kollek-frontend/assets/brand/logo-kollek.png` centré sur fond blanc
+- [x] Entrée `kollek` dans `src/data/projects.ts`, en tête de liste (projet le plus récent, 2026), sans `domain` (affiche « Application mobile »)
+- [x] Textes : résumé et points clés relus avec /humaniser (deux énumérations en trois temps coupées)
+- [x] Lien `site` : URL de la vidéo de démo fournie par Matteo
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié dans les deux thèmes (carte et modale)
+- [x] Sous-titre de la section mis à jour : « Deux applications web et deux applications mobiles »
+
+## Bilan
+
+- Le logo d'origine a une marge à droite : il est rogné avant d'être centré, à sa taille native (855 px) pour rester net
+- Le test des modales repère SummonerFinder et Unimap+ par leur titre dans leur carte, plus par leur position dans la grille
+- Vérifié : lint, typecheck, 37 tests, build, carte et modale dans les deux thèmes, aucune erreur dans la console, vidéo Cloudinary en 200
+- /simplify : test ciblé par carte. Ignoré : sous-titre sans nombres (le fait exact est voulu), libellé « Démo » au lieu de « Site » (même choix que pour Unimap+)
+- /security-review : aucune vulnérabilité
