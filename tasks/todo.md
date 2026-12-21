@@ -382,3 +382,17 @@ L'ancienne vidéo montrait de vraies positions GPS. La nouvelle est reconstitué
 ## Bilan
 
 - /simplify : rien à corriger. /security-review : aucune vulnérabilité
+
+# Nouvelles captures du Portfolio (21/12/2026)
+
+L'aperçu du Portfolio montrait encore l'ancien titre avec des emojis.
+
+- [x] Captures du hero en 1920 × 920, une par thème, prises sur le build de production
+- [x] Mêmes noms de fichiers (`portfolio-white.png`, `portfolio-black.png`), aucun code modifié
+- [x] Modale vérifiée dans les deux thèmes
+
+## Bilan
+
+- Captures prises avec Chrome headless piloté par le protocole DevTools : le thème est posé dans le `localStorage` avant le rechargement, puis vérifié sur `data-theme`
+- Fichiers de 269 Ko au lieu de 147 Ko, sans effet pour les visiteurs : `next/image` sert une version de 640 px
+- /simplify : rien à examiner (diff binaire). /security-review : aucune vulnérabilité, PNG sans métadonnées
