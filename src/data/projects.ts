@@ -69,7 +69,7 @@ export const projects: Project[] = [
     links: {
       repoFront: "https://github.com/Myl-W/Unimap-frontend",
       repoBack: "https://github.com/Myl-W/Unimap-backend",
-      demo: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1764863596/unimap_sggjak.mp4",
+      demo: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797872917/unimap-demo_c7fn3c.mp4",
     },
     summary:
       "Application mobile collaborative sur l'accessibilité des lieux publics.",
