@@ -151,3 +151,16 @@ Branche `feat/theme-minuit`, dans le worktree `.claude/worktrees/feat-theme-minu
 **Remarqué, hors périmètre**
 - Vers 756 px, un `h3` de la section Stack déborde de 4 px (défilement horizontal).
 - `placeholder:text-gray-400`, `text-gray-300` (Projects) et `scrollbar-thumb-gray-600` restent des gris neutres non liés aux tokens.
+
+---
+
+# Débordement du h3 et derniers gris (21/12/2026)
+
+Branche `fix/debordement-h3-gris`, dans le worktree `.claude/worktrees/fix-h3-gris`.
+
+- [x] h3 de la section Stack : `md:ml-2` + `md:w-full` dépassait la colonne de 8 px. Remplacé par `md:pl-2` (même retrait, sans débordement)
+- [x] Placeholder des champs : `gray-400` → nouveau token `muted` (texte et éléments discrets, distinct de `hover` qui sert au survol des liens)
+- [x] Barre de défilement : `gray-600` → token `muted`
+- [x] Section Stack : ajout de `px-4` comme les autres sections (cause racine : la grille touchait le bord de l'écran)
+- [x] Voile des modales et des avertissements sur image : noir → nouveau token fixe `scrim` (`#060a14`), opacités inchangées ; texte `white/80`
+- [x] Vérifié : pas de défilement horizontal à 375, 756, 790, 1009 et 1589 px ; couleurs calculées dans le navigateur ; typecheck, lint, 34 tests, build

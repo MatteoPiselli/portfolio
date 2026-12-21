@@ -70,12 +70,12 @@ function ProjectDetails({ project }: { project: Project }) {
           className="w-full bg-inverse object-cover"
         />
         {project.warning && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/75 p-2 md:p-4">
+          <div className="absolute inset-0 flex items-center justify-center bg-scrim/75 p-2 md:p-4">
             <div className="px-2 text-center leading-normal md:px-4">
               <p className="mb-1 text-sm font-semibold text-white md:mb-2 md:text-base">
                 {project.warning.title}
               </p>
-              <p className="text-xs text-gray-300 md:text-base">{project.warning.message}</p>
+              <p className="text-xs text-white/80 md:text-base">{project.warning.message}</p>
             </div>
           </div>
         )}

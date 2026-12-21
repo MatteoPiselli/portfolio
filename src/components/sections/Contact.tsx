@@ -15,7 +15,7 @@ import {
 const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORM_ID ?? "";
 
 const fieldClassName =
-  "w-full rounded-lg border border-input-border bg-input p-3 text-main placeholder:text-gray-400 focus:border-input-focus focus:ring-2 focus:ring-input-focus focus:outline-hidden";
+  "w-full rounded-lg border border-input-border bg-input p-3 text-main placeholder:text-muted focus:border-input-focus focus:ring-2 focus:ring-input-focus focus:outline-hidden";
 
 const fields: {
   name: ContactField;
