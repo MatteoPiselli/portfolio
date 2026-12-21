@@ -45,11 +45,11 @@ describe("Projects", () => {
 
     await user.click(buttons[0]); // SummonerFinder : avertissement, pas d'équipe
     expect(screen.getByText(/site non responsive/i)).toBeInTheDocument();
-    expect(screen.queryByText("Développeurs")).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Développeurs/)).not.toBeInTheDocument();
     await user.keyboard("{Escape}");
 
     await user.click(buttons[1]); // Unimap+ : équipe, pas d'avertissement
-    expect(screen.getByText("Développeurs")).toBeInTheDocument();
+    expect(screen.getByText(/^Développeurs/)).toBeInTheDocument();
     expect(screen.queryByText(/site non responsive/i)).not.toBeInTheDocument();
   });
 });

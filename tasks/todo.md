@@ -279,3 +279,26 @@ Méthode : skill [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsk
 ## Bilan
 
 - Cause : la photo carrée est recadrée dans un cadre 4:5, donc rendue à la hauteur du cadre, alors que `sizes` donnait sa largeur
+
+# Contrastes : thème Minuit rangé selon les rôles Radix (21/12/2026)
+
+Constat : texte `muted` entre 4,4 et 5,1:1, vert de succès à 3,1:1 en clair, filets et bordures de champs à 1,2:1.
+Comparé à deux options dans des worktrees séparés : Radix slate tel quel (gris neutre, texte secondaire à 5,9:1 en clair) et une simple retouche des valeurs. Retenu : échelle Minuit en 12 étapes, rôles Radix.
+
+- [x] Échelle `minuit-1` à `minuit-12` par thème (teinte de l'ancien `secondary`, luminances proches de Radix slate)
+- [x] Étape 11 à 7:1 minimum, étape 8 à 3:1 minimum sur les fonds des champs
+- [x] Jetons de rôle branchés sur l'échelle, nouveau jeton `field` pour les champs de saisie
+- [x] Deux niveaux de texte : `muted` supprimé, ses usages passent à `secondary`
+- [x] Placeholders à l'étape 10, accent, succès et erreur plus foncés en clair
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié dans les deux thèmes
+
+## Bilan
+
+| Rôle | Clair | Sombre |
+|---|---|---|
+| Texte principal (12) | 18,1:1 | 15,9:1 |
+| Texte secondaire (11) | 8,4:1 (7,3 sur `raised`) | 10,2:1 |
+| Placeholder (10) | 4,7:1 | 5,6:1 |
+| Bordure de champ (8) | 3,1:1 | 3,2:1 |
+| Accent / succès / erreur | 6,9 / 7,1 / 6,5:1 | 8,2 / 9,1 / 7,2:1 |

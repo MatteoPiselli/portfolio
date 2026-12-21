@@ -4,9 +4,7 @@ export default function DashList({ items, className = "" }: { items: readonly st
     <ul className={`space-y-1.5 text-[15px] text-secondary ${className}`}>
       {items.map((item) => (
         <li key={item} className="flex gap-3">
-          <span aria-hidden className="text-muted">
-            –
-          </span>
+          <span aria-hidden>–</span>
           <span>{item}</span>
         </li>
       ))}

@@ -11,7 +11,7 @@ export default function Hero() {
       <div className="shell flex flex-1 items-center py-16 lg:py-24">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="animate-fade-in">
-            <p className="font-mono text-[13px] text-muted">Développeur full stack · web et mobile</p>
+            <p className="font-mono text-[13px] text-secondary">Développeur full stack · web et mobile</p>
             <h1 className="mt-4 text-4xl leading-[1.08] font-medium tracking-[-0.02em] text-balance sm:text-5xl">
               Des applications web et mobiles, de la base de données à l&apos;interface
             </h1>

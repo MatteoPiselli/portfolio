@@ -12,7 +12,7 @@ function ExperienceRow({ experience }: { experience: Experience }) {
 
   return (
     <li className="grid gap-4 py-8 md:grid-cols-[180px_1fr] md:gap-8">
-      <p className="font-mono text-[13px] text-muted md:pt-2.5">{period}</p>
+      <p className="font-mono text-[13px] text-secondary md:pt-2.5">{period}</p>
 
       <article>
         <div className="flex items-center gap-4">
@@ -57,7 +57,7 @@ export default function Experiences() {
     >
       {experienceCategories.map(({ name, experiences }) => (
         <div key={name}>
-          <h3 className="text-sm font-medium text-muted">{name}</h3>
+          <h3 className="text-sm font-medium text-secondary">{name}</h3>
           <ol className="mt-4 divide-y divide-line border-y border-line">
             {experiences.map((experience) => (
               <ExperienceRow key={experience.company} experience={experience} />

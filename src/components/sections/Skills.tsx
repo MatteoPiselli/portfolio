@@ -19,7 +19,7 @@ export default function Skills() {
                 <li key={skillName} className="flex items-center gap-3 text-[15px]">
                   <span
                     aria-hidden
-                    className={`flex size-5 shrink-0 items-center justify-center text-muted ${onBadge ? "rounded bg-raised" : ""}`}
+                    className={`flex size-5 shrink-0 items-center justify-center text-secondary ${onBadge ? "rounded bg-raised" : ""}`}
                   >
                     <Icon className={onBadge ? "size-3" : "size-4.5"} />
                   </span>

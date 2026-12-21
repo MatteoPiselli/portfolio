@@ -17,7 +17,7 @@ import Section from "@/components/ui/Section";
 const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORM_ID ?? "";
 
 const fieldClassName =
-  "w-full rounded-lg border border-line bg-card px-3.5 py-2.5 text-[15px] text-main transition-colors placeholder:text-muted hover:border-muted/40 focus:border-accent focus-visible:outline-none focus:ring-2 focus:ring-accent/25 aria-invalid:border-danger";
+  "w-full rounded-lg border border-field bg-card px-3.5 py-2.5 text-[15px] text-main transition-colors placeholder:text-placeholder hover:border-field-hover focus:border-accent focus-visible:outline-none focus:ring-2 focus:ring-accent/25 aria-invalid:border-danger";
 
 const fields: {
   name: ContactField;
