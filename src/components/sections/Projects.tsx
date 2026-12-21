@@ -42,7 +42,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       </div>
       <ProjectPreview
         project={project}
-        sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
+        sizes="(min-width: 1024px) 476px, (min-width: 768px) 50vw, 100vw"
       />
 
       <div className="flex flex-1 flex-col border-t border-line p-5">
@@ -143,7 +143,7 @@ export default function Projects() {
       title="Projets"
       subtitle="Deux applications web et deux applications mobiles"
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard
             key={project.slug}
