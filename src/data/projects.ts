@@ -2,6 +2,32 @@ import type { Project } from "@/types";
 
 export const projects: Project[] = [
   {
+    slug: "kollek",
+    title: "Kollek",
+    image: "/projets/kollek.png",
+    links: {
+      site: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797865655/kollek-demo_kpjzio.mp4",
+    },
+    summary: "Application mobile pour gérer sa collection de mangas.",
+    highlights: [
+      "Recherche de séries avec l'API MangaDex. Chaque tome se coche dans une grille.",
+      "Prix publics des tomes récupérés automatiquement, pour calculer la valeur de la collection.",
+      "Ajout d'amis par pseudo ou QR code, avec accès à leur collection en lecture seule ou en modification.",
+      "API REST en Node.js/Express et TypeScript, authentification par JWT. Connexion possible par Face ID.",
+    ],
+    stack: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "NativeWind",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "MangaDex API",
+    ],
+    year: "2026",
+  },
+  {
     slug: "summoner-finder",
     title: "SummonerFinder.gg",
     image: "/projets/summoner-finder.png",

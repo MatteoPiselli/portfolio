@@ -141,7 +141,7 @@ export default function Projects() {
     <Section
       id="projects"
       title="Projets"
-      subtitle="Deux applications web et une application mobile"
+      subtitle="Deux applications web et deux applications mobiles"
     >
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
