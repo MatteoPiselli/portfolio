@@ -269,3 +269,13 @@ Méthode : skill [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsk
 - Vérifié : `yarn typecheck`, `yarn lint`, 37 tests, `yarn build`, captures en sombre et en clair (desktop), en mobile avec le menu, la modale, sans débordement horizontal ni erreur dans la console
 - /simplify : `TagList`, `DashList` et `ProjectPreview` partagés, `details` structurés (`summary` + `highlights`), courbe d'animation par défaut et jeton `shadow-overlay`, framer-motion remplacé par une transition CSS (dépendance retirée), portrait sans animation d'entrée (LCP), `sizes` corrigé, Geist Mono non préchargée
 - /security-review : aucune vulnérabilité
+
+# Netteté du portrait du hero (21/12/2026)
+
+- [x] Mesurer : image de 384 px affichée à 382 × 478 px (agrandie de 25 %)
+- [x] Corriger `sizes` pour la taille rendue avec `object-cover`, qualité 90 autorisée dans `images.qualities`
+- [x] Vérifier : 640 px servis sur ordinateur, 828 px sur mobile Retina, tests et build
+
+## Bilan
+
+- Cause : la photo carrée est recadrée dans un cadre 4:5, donc rendue à la hauteur du cadre, alors que `sizes` donnait sa largeur
