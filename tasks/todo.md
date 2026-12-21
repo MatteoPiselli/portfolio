@@ -354,3 +354,18 @@ Avec quatre projets sur trois colonnes, Portfolio v2 restait seul sur sa ligne.
 - Les faits ajoutés viennent du code : contraste d'au moins 7:1 pour le texte principal et secondaire (mesures du thème Minuit), App Router de Next.js
 - L'année du Portfolio reste 2025, début du projet
 - La capture du Portfolio est ancienne (titre avec emojis) : à refaire dans une autre PR
+
+# Lien « Démo » pour les vidéos (21/12/2026)
+
+Kollek et Unimap+ n'ont pas de site en ligne : leur lien « Site » ouvrait une vidéo.
+
+- [x] Champ `links.demo` (vidéo de démo) à côté de `links.site`
+- [x] `getMainLink` dans `src/lib/projects.ts` : le site, sinon la démo (« Démo », icône de lecture). Utilisé par la carte et par la modale
+- [x] Kollek et Unimap+ passent de `site` à `demo`
+- [x] Test : la vidéo s'affiche sous « Démo », et le site reste prioritaire si les deux existent
+- [x] Lint, typecheck, 38 tests, build
+- [x] Rendu vérifié : « Démo » sur les cartes de Kollek et d'Unimap+, « Site » sur les deux autres, bouton « Démo » dans la modale
+
+## Bilan
+
+- /simplify : `ProjectLinkItem` n'est plus exporté. /security-review : aucune vulnérabilité

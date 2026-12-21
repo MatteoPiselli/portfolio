@@ -35,6 +35,8 @@ export interface ProjectLinks {
   repoFront?: string;
   repoBack?: string;
   site?: string;
+  /** Vidéo de démo, quand le projet n'est pas en ligne. */
+  demo?: string;
 }
 
 export interface TeamMember {

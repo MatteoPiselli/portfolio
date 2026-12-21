@@ -1,5 +1,5 @@
 import { projects } from "@/data/projects";
-import { getProjectLinks } from "@/lib/projects";
+import { getMainLink, getProjectLinks } from "@/lib/projects";
 import type { Project } from "@/types";
 
 const baseProject: Project = {
@@ -25,6 +25,13 @@ describe("getProjectLinks", () => {
   it("ignore les liens absents", () => {
     expect(getProjectLinks(baseProject)).toEqual([]);
     expect(getProjectLinks({ ...baseProject, links: { site: "https://s" } })).toHaveLength(1);
+  });
+
+  it("affiche la vidéo sous le libellé Démo quand il n'y a pas de site", () => {
+    const demo = { ...baseProject, links: { demo: "https://d" } };
+    expect(getMainLink(demo)?.label).toBe("Démo");
+    expect(getProjectLinks(demo).map((link) => link.label)).toEqual(["Démo"]);
+    expect(getMainLink({ ...baseProject, links: { site: "https://s", demo: "https://d" } })?.label).toBe("Site");
   });
 });
 

@@ -1,4 +1,4 @@
-import { FiGithub, FiGlobe } from "react-icons/fi";
+import { FiGithub, FiGlobe, FiPlayCircle } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import type { Project } from "@/types";
 
@@ -11,8 +11,15 @@ interface ProjectLinkItem {
   icon: IconType;
 }
 
-/** Liens d'un projet, dans l'ordre d'affichage : front, back, code, site. */
-export function getProjectLinks({ links }: Project): ProjectLinkItem[] {
+/** Lien mis en avant sur la carte : le site en ligne, sinon la vidéo de démo. */
+export function getMainLink({ links }: Project): ProjectLinkItem | undefined {
+  if (links.site) return { href: links.site, label: "Site", title: "Voir le site", icon: FiGlobe };
+  if (links.demo) return { href: links.demo, label: "Démo", title: "Voir la vidéo de démo", icon: FiPlayCircle };
+}
+
+/** Liens d'un projet, dans l'ordre d'affichage : front, back, code, puis site ou démo. */
+export function getProjectLinks(project: Project): ProjectLinkItem[] {
+  const { links } = project;
   const items: (ProjectLinkItem | "" | undefined)[] = [
     links.repoFront && {
       href: links.repoFront,
@@ -32,12 +39,7 @@ export function getProjectLinks({ links }: Project): ProjectLinkItem[] {
       title: "Voir le code sur GitHub",
       icon: FiGithub,
     },
-    links.site && {
-      href: links.site,
-      label: "Site",
-      title: "Voir le site",
-      icon: FiGlobe,
-    },
+    getMainLink(project),
   ];
   return items.filter((item): item is ProjectLinkItem => Boolean(item));
 }
