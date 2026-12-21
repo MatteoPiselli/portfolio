@@ -11,8 +11,8 @@ export const experienceCategories: ExperienceCategory[] = [
         preview: "/experiences/partenaires-particuliers-mini.jpg",
         period: "Février – mars 2023",
         tasks: [
-          "Refonte complète du site vitrine de l’entreprise",
-          "Intégration responsive pour tous les formats d’écran",
+          "Refonte complète du site vitrine de l'entreprise",
+          "Intégration responsive pour tous les formats d'écran",
         ],
         stack: ["HTML", "CSS", "JavaScript"],
         url: "https://www.partenaires-particuliers.fr/",

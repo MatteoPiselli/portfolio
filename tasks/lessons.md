@@ -27,6 +27,8 @@
 ## Communication
 - Matteo veut **toutes** les réponses en français, y compris les rapports de skills (/security-review, /simplify) et les récapitulatifs, même quand le prompt du skill est en anglais.
   Règle : toujours écrire en français et commencer chaque réponse par « Matteo ».
+- Matteo ne veut aucun tic d'écriture IA dans les textes que j'écris pour lui (site, PR, commits, messages). Référence : la page Wikipédia « Signs of AI writing ».
+  Règle : pas d'énumération en trois temps, pas de « pas seulement X mais Y », pas de participe en -ant qui commente l'importance, pas de vocabulaire gonflé ni d'attribution vague, des verbes simples (« est », « a ») plutôt que « sert de », pas de gras ni de listes à intertitres en ligne, pas d'emoji, pas de tiret cadratin, apostrophes droites, casse de phrase dans les titres.
 
 ## Git et PR
 - J'ai poussé un commit sur une branche dont la PR venait d'être fusionnée : le commit n'arrivait plus dans `main`.

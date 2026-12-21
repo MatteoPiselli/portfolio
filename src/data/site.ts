@@ -7,7 +7,7 @@ export const site = {
   url: "https://matteopiselli.dev",
   title: "Matteo Piselli · Développeur full stack web et mobile",
   description:
-    "Portfolio de Matteo Piselli, développeur full stack web et mobile : projets, stack technique et expériences.",
+    "Portfolio de Matteo Piselli, développeur full stack web et mobile.",
   email: "pro.matteo.piselli@gmail.com",
   phone: "+33 6 48 35 73 19",
 } as const;

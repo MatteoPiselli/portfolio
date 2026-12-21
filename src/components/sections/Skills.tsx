@@ -6,7 +6,7 @@ export default function Skills() {
     <Section
       id="skills"
       title="Stack technique"
-      subtitle="Les outils avec lesquels je construis, de l'interface au déploiement"
+      subtitle="Les outils que j'utilise sur mes projets"
     >
       {/* Un seul panneau découpé par des filets : les trois couches se lisent comme un tout */}
       <ol className="grid divide-y divide-line overflow-hidden rounded-2xl border border-line bg-card lg:grid-cols-3 lg:divide-x lg:divide-y-0">

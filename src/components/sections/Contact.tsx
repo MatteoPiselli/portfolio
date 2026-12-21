@@ -53,7 +53,7 @@ export default function Contact() {
     <Section
       id="contact"
       title={"On travaille ensemble\u00a0?"}
-      subtitle="Une mission, un projet ou une question : écrivez-moi via ce formulaire"
+      subtitle="Écrivez-moi via ce formulaire, je vous réponds par email"
     >
       {state.succeeded ? (
         <div

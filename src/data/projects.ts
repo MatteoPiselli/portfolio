@@ -15,7 +15,7 @@ export const projects: Project[] = [
       "Application web permettant de rechercher des profils de joueurs League of Legends.",
     highlights: [
       "Recherche par username et tagline avec affichage dynamique des statistiques de jeu.",
-      "Développement d’une API REST en Node.js/Express pour interagir avec l’API de Riot Games et mise en cache MongoDB.",
+      "Développement d'une API REST en Node.js/Express pour interagir avec l'API de Riot Games et mise en cache MongoDB.",
       "Création de l'interface utilisateur en Next.js, Tailwind CSS, React Context et hooks personnalisés pour la gestion des données.",
     ],
     stack: [
@@ -44,12 +44,12 @@ export const projects: Project[] = [
       site: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1764863596/unimap_sggjak.mp4",
     },
     summary:
-      "Application mobile collaborative dédiée à l’accessibilité des lieux publics.",
+      "Application mobile collaborative dédiée à l'accessibilité des lieux publics.",
     highlights: [
       "Interface développée en React Native/Expo, intégration de Google Maps.",
       "Authentification sécurisée avec JWT, API REST en Node.js/Express.js.",
       "Stockage des données dans Redux et MongoDB.",
-      "Projet mené en méthodologie Agile, travail en équipe avec répartition claire des rôles, une communication continue, et l’utilisation de Git pour la gestion de version.",
+      "Projet mené en méthodologie Agile, travail en équipe avec répartition claire des rôles, une communication continue, et l'utilisation de Git pour la gestion de version.",
     ],
     team: [
       { name: "Matteo", linkedin: "https://www.linkedin.com/in/matteo-piselli/" },

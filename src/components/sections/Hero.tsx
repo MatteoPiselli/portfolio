@@ -13,12 +13,11 @@ export default function Hero() {
           <div className="animate-fade-in">
             <p className="font-mono text-[13px] text-muted">Développeur full stack · web et mobile</p>
             <h1 className="mt-4 text-4xl leading-[1.08] font-medium tracking-[-0.02em] text-balance sm:text-5xl">
-              Des applications web et mobiles, de la base de données à l’interface
+              Des applications web et mobiles, de la base de données à l&apos;interface
             </h1>
             <p className="mt-6 max-w-xl text-lg/relaxed text-secondary">
-              Je développe avec MongoDB, Express, React et Node.js, et React Native pour le
-              mobile. Pour un MVP, une application SaaS ou un projet sur mesure, avec un code
-              lisible et facile à faire évoluer.
+              Je développe avec MongoDB, Express, React et Node.js. Pour le mobile, j&apos;utilise
+              React Native et Expo.
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#contact" className="btn-primary">

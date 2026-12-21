@@ -53,7 +53,7 @@ export default function Experiences() {
     <Section
       id="experiences"
       title="Expériences"
-      subtitle="Mes premières expériences en entreprise, en développement web"
+      subtitle="Deux stages en développement web"
     >
       {experienceCategories.map(({ name, experiences }) => (
         <div key={name}>
