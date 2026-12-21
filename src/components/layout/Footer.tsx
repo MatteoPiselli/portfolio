@@ -3,26 +3,33 @@ import SocialLinks from "@/components/ui/SocialLinks";
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 border-t border-line bg-body py-8 text-main">
-      <div className="container mx-auto mt-4 flex flex-col items-center justify-between px-4 md:flex-row">
-        {/* Coordonnées */}
-        <div className="mb-4 md:mb-0">
-          <h2 className="text-xl font-semibold">{site.name}</h2>
+    <footer className="border-t border-line py-10 text-sm text-secondary">
+      <div className="shell flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-1">
+          <p className="font-medium text-main">{site.name}</p>
           <p>{site.role}</p>
-          <p>
-            Email :{" "}
-            <a href={`mailto:${site.email}`} className="text-link hover:underline">
-              {site.email}
-            </a>
-          </p>
-          <p>Téléphone : {site.phone}</p>
         </div>
 
-        <SocialLinks className="flex space-x-6" />
+        <div className="flex flex-col gap-1 md:items-end">
+          <a href={`mailto:${site.email}`} className="transition-colors hover:text-main">
+            {site.email}
+          </a>
+          <a
+            href={`tel:${site.phone.replaceAll(" ", "")}`}
+            className="font-mono text-[13px] tabular-nums transition-colors hover:text-main"
+          >
+            {site.phone}
+          </a>
+        </div>
+      </div>
 
-        <p className="mt-4 text-center md:mt-0">
-          © {new Date().getFullYear()} {site.name}.
+      <div className="shell mt-8 flex items-center justify-between">
+        <p className="font-mono text-xs text-muted tabular-nums">
+          © {new Date().getFullYear()} {site.name}
         </p>
+        <div className="-mr-2">
+          <SocialLinks />
+        </div>
       </div>
     </footer>
   );

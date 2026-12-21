@@ -15,6 +15,8 @@
   Règle : vérifier le champ `engines` des dépendances avant une montée de version majeure.
 - Un nouveau worktree n'a ni `node_modules` ni `.env.local` (ignoré par git) : la page plante (Formspree sans ID, erreur 500).
   Règle : dans un worktree, lancer `yarn install --frozen-lockfile` et copier `.env.local` depuis le dépôt principal avant de démarrer le serveur. Le port 3001 peut déjà être pris par une autre session.
+- `preview_start` lance la configuration de `.claude/launch.json` depuis le dépôt principal, même quand la session travaille dans un worktree : l'aperçu montrait l'ancienne version.
+  Règle : pour prévisualiser un worktree, ajouter temporairement une configuration `yarn --cwd .claude/worktrees/<nom> next dev -p 3002`, puis restaurer `launch.json` avec `git checkout` après les tests. Toujours vérifier un texte modifié dans la page avant de juger le rendu.
 - `preview_start` lit le `.claude/launch.json` du dépôt principal, pas celui du worktree. Si le port 3001 est pris, la page servie est celle de `main`, sans aucune erreur.
   Règle : vérifier qu'un changement visible apparaît bien (ex. un titre nouveau) avant de juger le rendu. Pour un worktree, ajouter une config temporaire `yarn --cwd <worktree> next dev -p 3002` au launch.json principal, puis la retirer dès le serveur lancé.
 
@@ -25,6 +27,8 @@
 ## Communication
 - Matteo veut **toutes** les réponses en français, y compris les rapports de skills (/security-review, /simplify) et les récapitulatifs, même quand le prompt du skill est en anglais.
   Règle : toujours écrire en français et commencer chaque réponse par « Matteo ».
+- Matteo ne veut aucun tic d'écriture IA dans les textes que j'écris pour lui (site, PR, commits, messages). Référence : la page Wikipédia « Signs of AI writing ».
+  Règle : pas d'énumération en trois temps, pas de « pas seulement X mais Y », pas de participe en -ant qui commente l'importance, pas de vocabulaire gonflé ni d'attribution vague, des verbes simples (« est », « a ») plutôt que « sert de », pas de gras ni de listes à intertitres en ligne, pas d'emoji, pas de tiret cadratin, apostrophes droites, casse de phrase dans les titres.
 
 ## Git et PR
 - J'ai poussé un commit sur une branche dont la PR venait d'être fusionnée : le commit n'arrivait plus dans `main`.

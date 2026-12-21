@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { B612_Mono, Quattrocento_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/data/site";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
-const b612Mono = B612_Mono({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+const geistSans = Geist({
   subsets: ["latin"],
-  variable: "--font-b612-mono",
+  variable: "--font-geist-sans",
 });
 
-const quattrocento = Quattrocento_Sans({
-  weight: ["400", "700"],
-  style: ["normal", "italic"],
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: "--font-quattrocento",
+  variable: "--font-geist-mono",
+  // Petits libellés seulement : inutile de la précharger sur le chemin critique
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -33,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="fr"
       data-theme={DEFAULT_THEME}
       suppressHydrationWarning
-      className={`${b612Mono.variable} ${quattrocento.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

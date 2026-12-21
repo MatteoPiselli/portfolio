@@ -196,3 +196,76 @@ Maquette retenue : option 5, « Colonnes par couche » (`design/stack-technique/
 - /simplify : `iconClassName` (chaîne Tailwind dans les données) remplacé par `onBadge`. Le composant gère la pastille (28 px) et la taille du logo (16 px). L'écart de la grille est déclaré une seule fois (`--cards-gap`) et la flèche se centre dessus, quelle que soit sa taille. Commentaire redondant et cast du test retirés.
 - /security-review : aucun constat (données statiques, rendu échappé par React).
 - Vérifié : typecheck, lint, 37 tests (3 nouveaux), build ; navigateur en sombre et clair à 375, 768, 1024 et 1440 px, sans défilement horizontal ni erreur console.
+
+# Passe « unslop » : un portfolio qui a l'air dessiné (21/12/2026)
+
+Méthode : skill [unslop](https://github.com/heydamir/unslop) de Damir Sokolovsky (@heydamir), CC BY 4.0. Seules ses consignes en Markdown ont été lues. Ses scripts n'ont été ni installés ni exécutés.
+
+## Audit (signes relevés)
+
+**Couleur et surfaces**
+- Lettres M/E/R/N colorées aux couleurs des marques, dans le h1 et dans le paragraphe : plusieurs teintes dans le texte (`Hero.tsx`, `mernStack`)
+- Particules bleues animées sur toute la page : décor qui ne dit rien du produit (`ParticlesBackground`)
+- Anneau accent et `shadow-lg` autour du portrait, et `shadow-lg`/`shadow-xl` sur les cartes en thème sombre : la profondeur devrait venir des surfaces et des filets
+- Écran de succès du formulaire en vert plein (`bg-success`)
+
+**Icônes**
+- Emoji dans l'interface : `💻 📱` (h1), `📌` et `✅` (Expériences)
+- Icônes de 22 à 36 px selon les endroits, et une flèche `←` qui pointe à l'envers sur « Voir le site web »
+
+**Typographie**
+- Tout le texte courant est en mono (B612 Mono) : les paragraphes sont pénibles à lire
+- `font-bold` partout, `font-thin` sur le texte du hero, italique pour l'emphase (hero, lien d'expérience)
+- Titres en Title Case : « Stack Technique », « Expériences Professionnelles »
+- Nom en capitales `PISELLI`
+
+**Espacement et mise en page**
+- `min-h-screen` sur chaque section : de grandes bandes vides entre les sections
+- Rythme irrégulier (`mt-24`, `mb-12`, `pt-24`, `mb-8` sans logique commune)
+- Sections toutes centrées et empilées, et en-têtes de section centrés avec un sous-titre générique
+- Pilules partout (navigation, badges de stack, boutons), sans rayons imbriqués
+
+**Texte**
+- Points d'exclamation : description du site, « N'hésitez pas à m'écrire via ce formulaire ! », « Merci pour votre message ! »
+- Formules interchangeables : « performantes, modernes et évolutives », « code propre, maintenable et scalable »
+- Points finaux sur des textes courts (sous-titre Projets, pied de page)
+
+**Mouvement**
+- Orbite d'icônes qui tourne en boucle (`animate-spin-slow`)
+- `hover:scale-105` et `transition` générique sur les liens, et menu mobile qui glisse de 20 px
+
+**Niveau** : slop moyen. La palette « Minuit » et l'accent bleu accordé à la photo sont un vrai choix, donc on les garde comme marque. On corrige le reste avec les neuf passes.
+
+## Direction (validée)
+
+- **Produit** : le portfolio d'un développeur full stack web et mobile (React, Next.js, React Native, Node, MongoDB) qui montre ses projets et ses expériences pour décrocher des missions ou un poste
+- **Caractère** : précis, nocturne, artisan
+- **Monde** : l'atelier de nuit du développeur, une pièce sombre éclairée par la lumière bleue de l'écran, celle de la photo de profil
+- **Moments** : (1) le portrait, seul élément lumineux du hero, sans orbite ; (2) les captures de projets, présentées comme de vraies fenêtres de navigateur
+- **Signature** : les technos écrites comme des tokens de code, en petites étiquettes mono à coins de 4 px, partout où une stack apparaît (projets, expériences)
+
+## Plan des passes
+
+- [x] 1. Espacement : grille de 4 px, fin des `min-h-screen`, sections espacées de 96 à 128 px, paddings de cartes identiques
+- [x] 2. Couleur : rampe « Minuit » légèrement désaturée, trois rôles de texte, filets à 8 %, plus d'ombres en sombre, accent réservé au bouton principal et à la sélection
+- [x] 3. Icônes : plus d'emoji, une seule taille (18 px), couleur du rôle de texte, flèche corrigée
+- [x] 4. Texte : titres en casse de phrase, plus de points d'exclamation ni de formules creuses, accroche du hero réécrite à partir des faits déjà présents
+- [x] 5. Typographie : Geist pour l'interface et Geist Mono pour les métadonnées et la stack, poids 400 et 500, plus d'italique
+- [x] 6. Mise en page : hero en deux colonnes (texte à gauche, portrait à droite), en-têtes de section alignés à gauche, navigation plus discrète
+- [x] 7. Détails : rayons imbriqués (cartes 16, contrôles 8, étiquettes 4), focus visible, cartes projets en fenêtres
+- [x] 8. Visuels : retrait des particules et de l'orbite, le portrait devient le moment fort
+- [x] 9. Mouvement : une seule courbe `cubic-bezier(0.22, 1, 0.36, 1)`, transitions nommées, une seule entrée au chargement
+- [x] Vérification : `yarn lint`, `yarn typecheck`, `yarn test`, captures en clair et en sombre, desktop et mobile
+- [x] /simplify, /security-review, commit, PR
+
+## Bilan
+
+- Direction validée telle quelle. Particules et orbite retirées, polices Geist et Geist Mono, textes réécrits uniquement à partir des faits déjà présents
+- Jetons : rampe « Minuit » à 3 rôles de texte, filets à 8–10 %, accent réservé aux liens, au focus et à la sélection. Le bouton principal reprend la couleur du texte, inversée
+- Nouveaux utilitaires CSS `btn-primary`, `btn-secondary`, `icon-button`, `tag` (signature) et `shell`, plus un composant `Section` qui remplace `SectionHeader`
+- Projets : les captures sont présentées comme des fenêtres de navigateur. Les liens vers le code restent dans la modale pour éviter les icônes GitHub en double
+- Expériences : présentées en lignes datées (période en mono à gauche) au lieu de cartes
+- Dépendances `@tsparticles/*` supprimées. Une seule famille d'icônes (Feather) pour l'interface, les logos de marque sont conservés dans la section Stack
+- Vérifié : `yarn typecheck`, `yarn lint`, 37 tests, `yarn build`, captures en sombre et en clair (desktop), en mobile avec le menu, la modale, sans débordement horizontal ni erreur dans la console
+- /simplify : `TagList`, `DashList` et `ProjectPreview` partagés, `details` structurés (`summary` + `highlights`), courbe d'animation par défaut et jeton `shadow-overlay`, framer-motion remplacé par une transition CSS (dépendance retirée), portrait sans animation d'entrée (LCP), `sizes` corrigé, Geist Mono non préchargée
+- /security-review : aucune vulnérabilité

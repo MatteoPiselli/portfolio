@@ -1,4 +1,4 @@
-import { FaGithub, FaGlobe } from "react-icons/fa";
+import { FiGithub, FiGlobe } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import type { Project } from "@/types";
 
@@ -18,25 +18,25 @@ export function getProjectLinks({ links }: Project): ProjectLinkItem[] {
       href: links.repoFront,
       label: "Front",
       title: "Voir le code Frontend sur GitHub",
-      icon: FaGithub,
+      icon: FiGithub,
     },
     links.repoBack && {
       href: links.repoBack,
       label: "Back",
       title: "Voir le code Backend sur GitHub",
-      icon: FaGithub,
+      icon: FiGithub,
     },
     links.repo && {
       href: links.repo,
       label: "Code",
       title: "Voir le code sur GitHub",
-      icon: FaGithub,
+      icon: FiGithub,
     },
     links.site && {
       href: links.site,
       label: "Site",
       title: "Voir le site",
-      icon: FaGlobe,
+      icon: FiGlobe,
     },
   ];
   return items.filter((item): item is ProjectLinkItem => Boolean(item));

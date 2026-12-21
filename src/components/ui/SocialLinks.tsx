@@ -1,18 +1,18 @@
 import { socialLinks } from "@/data/site";
 import ExternalLink from "@/components/ui/ExternalLink";
 
-export default function SocialLinks({ className = "flex items-center space-x-4" }) {
+export default function SocialLinks() {
   return (
-    <div className={className}>
+    <div className="flex items-center gap-1">
       {socialLinks.map(({ label, href, icon: Icon }) => (
         <ExternalLink
           key={label}
           href={href}
           aria-label={label}
           title={label}
-          className="text-2xl text-main transition-colors hover:text-hover"
+          className="icon-button"
         >
-          <Icon aria-hidden />
+          <Icon aria-hidden size={18} strokeWidth={1.75} />
         </ExternalLink>
       ))}
     </div>

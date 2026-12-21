@@ -1,57 +1,77 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { FaExternalLinkAlt } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { projects } from "@/data/projects";
 import { getProjectLinks } from "@/lib/projects";
+import DashList from "@/components/ui/DashList";
 import ExternalLink from "@/components/ui/ExternalLink";
 import Modal from "@/components/ui/Modal";
-import SectionHeader from "@/components/ui/SectionHeader";
+import Section from "@/components/ui/Section";
+import TagList from "@/components/ui/TagList";
 import ThemedImage from "@/components/ui/ThemedImage";
 import type { Project } from "@/types";
 
-const imageProps = { width: 700, height: 350 };
-const pillClassName = "flex items-center gap-2 rounded-full bg-badge px-3 py-1.5 md:px-4 md:py-2";
+/** Capture du projet, au même cadrage 2:1 dans la carte et dans la modale. */
+function ProjectPreview({ project, sizes }: { project: Project; sizes: string }) {
+  return (
+    <ThemedImage
+      src={project.image}
+      alt={`Aperçu de ${project.title}`}
+      width={700}
+      height={350}
+      sizes={sizes}
+      className="aspect-2/1 w-full bg-raised object-cover object-top"
+    />
+  );
+}
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
   return (
-    <article className="relative flex w-full flex-col overflow-hidden rounded-2xl bg-card shadow-lg md:w-80">
-      <ThemedImage
-        src={project.image}
-        alt={project.title}
-        {...imageProps}
-        sizes="(min-width: 768px) 320px, 100vw"
-        className="h-48 w-full bg-inverse object-cover"
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
+      {/* La capture est présentée comme une fenêtre de navigateur */}
+      <div className="flex h-9 items-center gap-3 border-b border-line px-4">
+        <span aria-hidden className="flex gap-1.5">
+          {[0, 1, 2].map((dot) => (
+            <span key={dot} className="size-2 rounded-full bg-raised" />
+          ))}
+        </span>
+        <span className="truncate font-mono text-xs text-muted">
+          {project.domain ?? "Application mobile"}
+        </span>
+      </div>
+      <ProjectPreview
+        project={project}
+        sizes="(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw"
       />
-      <div className="flex min-h-0 flex-1 flex-col p-4">
-        <h3 className="mb-2 text-xl font-bold">{project.title}</h3>
-        <ul className="flex h-full flex-wrap items-start gap-2 pt-2 pb-8">
-          {project.stack.map((tech) => (
-            <li key={tech} className="rounded-full bg-badge px-2 py-1 text-xs font-semibold">
-              {tech}
-            </li>
-          ))}
-        </ul>
-        <div className="flex items-center gap-4">
-          {getProjectLinks(project).map(({ href, title, icon: Icon }) => (
-            <ExternalLink
-              key={href}
-              href={href}
-              title={title}
-              aria-label={`${title} : ${project.title}`}
-              className="transition hover:text-hover"
-            >
-              <Icon aria-hidden size={22} />
-            </ExternalLink>
-          ))}
+
+      <div className="flex flex-1 flex-col border-t border-line p-5">
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-lg font-medium">{project.title}</h3>
+          <span className="font-mono text-xs text-muted tabular-nums">{project.year}</span>
+        </div>
+        <div className="mt-3">
+          <TagList items={project.stack} label="Stack technique" />
+        </div>
+        {/* Les liens vers le code, parfois en double (front et back), restent dans la modale */}
+        <div className="mt-auto flex items-center justify-between pt-6">
           <button
             type="button"
             onClick={onOpen}
-            className="ml-auto flex items-center gap-1 rounded-full bg-badge px-3 py-1 text-sm transition hover:bg-learn-hover"
+            className="-ml-3 h-9 rounded-lg px-3 text-sm transition-colors hover:bg-raised"
           >
-            <span>En savoir plus</span>
-            <FaExternalLinkAlt aria-hidden size={14} />
+            En savoir plus
           </button>
+          {project.links.site && (
+            <ExternalLink
+              href={project.links.site}
+              aria-label={`Voir le site : ${project.title}`}
+              className="-mr-2 flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors hover:bg-raised hover:text-main"
+            >
+              Site
+              <FiArrowUpRight aria-hidden size={16} />
+            </ExternalLink>
+          )}
         </div>
       </div>
     </article>
@@ -61,63 +81,53 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
-      <div className="relative overflow-hidden rounded-lg leading-[0]">
-        <ThemedImage
-          src={project.image}
-          alt={project.title}
-          {...imageProps}
-          sizes="(min-width: 768px) 512px, 100vw"
-          className="w-full bg-inverse object-cover"
-        />
+      <div className="relative overflow-hidden rounded-lg border border-line leading-0">
+        <ProjectPreview project={project} sizes="(min-width: 768px) 512px, 100vw" />
         {project.warning && (
-          <div className="absolute inset-0 flex items-center justify-center bg-scrim/75 p-2 md:p-4">
-            <div className="px-2 text-center leading-normal md:px-4">
-              <p className="mb-1 text-sm font-semibold text-white md:mb-2 md:text-base">
-                {project.warning.title}
-              </p>
-              <p className="text-xs text-white/80 md:text-base">{project.warning.message}</p>
+          <div className="absolute inset-0 flex items-center justify-center bg-scrim/75 p-4">
+            <div className="text-center leading-normal">
+              <p className="text-sm font-medium text-white md:text-base">{project.warning.title}</p>
+              <p className="mt-1 text-xs text-white/75 md:text-sm">{project.warning.message}</p>
             </div>
           </div>
         )}
       </div>
 
-      {project.team && (
-        <p className="mt-3 text-sm md:mt-4 md:text-base">
-          <u>Développeurs</u> :
-          {project.team.map(({ name, linkedin }) => (
-            <ExternalLink
-              key={name}
-              href={linkedin}
-              className="m-1 font-medium text-link hover:underline md:m-2"
-            >
-              {name}
-            </ExternalLink>
-          ))}
-        </p>
-      )}
-
-      <div className="mt-3 mb-3 max-h-[35vh] overflow-y-auto pr-2 text-sm scrollbar-subtle md:mt-4 md:mb-4 md:max-h-[40vh] md:text-base">
-        {project.details.map((paragraph) => (
-          <p key={paragraph} className="mt-2 mb-2 md:mt-4 md:mb-4">
-            {paragraph}
+      <div className="mt-6 max-h-[35vh] overflow-y-auto pr-2 text-[15px]/relaxed scrollbar-subtle md:max-h-[40vh]">
+        <p>{project.summary}</p>
+        {project.highlights.length > 0 && <DashList items={project.highlights} className="mt-4" />}
+        {project.team && (
+          <p className="mt-4 text-sm text-secondary">
+            <span className="text-muted">Développeurs</span>
+            {" · "}
+            {project.team.map(({ name, linkedin }, index) => (
+              <span key={name}>
+                {index > 0 && ", "}
+                <ExternalLink href={linkedin} className="text-accent hover:underline">
+                  {name}
+                </ExternalLink>
+              </span>
+            ))}
           </p>
-        ))}
+        )}
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 text-sm md:gap-4 md:text-base">
+      <div className="mt-6">
+        <TagList items={project.stack} label="Stack technique" />
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-6">
         {getProjectLinks(project).map(({ href, label, title, icon: Icon }) => (
           <ExternalLink
             key={href}
             href={href}
             title={title}
-            className={`${pillClassName} transition hover:text-hover`}
+            className="flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-sm transition-colors hover:bg-raised"
           >
-            <Icon aria-hidden size={18} /> {label}
+            <Icon aria-hidden size={16} strokeWidth={1.75} className="text-muted" /> {label}
           </ExternalLink>
         ))}
-        <span className={`${pillClassName} whitespace-nowrap md:ml-auto`}>
-          {project.year}
-        </span>
+        <span className="ml-auto font-mono text-xs text-muted tabular-nums">{project.year}</span>
       </div>
     </>
   );
@@ -128,15 +138,12 @@ export default function Projects() {
   const closeModal = useCallback(() => setSelected(null), []);
 
   return (
-    <section id="projects" className="relative min-h-screen w-full bg-surface px-4 py-16 text-main">
-      <div className="mb-12 flex flex-col items-center">
-        <SectionHeader
-          title="Projets"
-          subtitle="Des projets réalisés pour mettre en pratique mes compétences."
-        />
-      </div>
-
-      <div className="relative z-10 flex flex-col gap-10 md:flex-row md:justify-center">
+    <Section
+      id="projects"
+      title="Projets"
+      subtitle="Deux applications web et une application mobile"
+    >
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard
             key={project.slug}
@@ -151,6 +158,6 @@ export default function Projects() {
           <ProjectDetails project={selected} />
         </Modal>
       )}
-    </section>
+    </Section>
   );
 }
