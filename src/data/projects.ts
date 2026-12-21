@@ -6,7 +6,7 @@ export const projects: Project[] = [
     title: "Kollek",
     image: "/projets/kollek.png",
     links: {
-      site: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797865655/kollek-demo_kpjzio.mp4",
+      demo: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797865655/kollek-demo_kpjzio.mp4",
     },
     summary: "Application mobile pour gérer sa collection de mangas.",
     highlights: [
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     links: {
       repoFront: "https://github.com/Myl-W/Unimap-frontend",
       repoBack: "https://github.com/Myl-W/Unimap-backend",
-      site: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1764863596/unimap_sggjak.mp4",
+      demo: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1764863596/unimap_sggjak.mp4",
     },
     summary:
       "Application mobile collaborative sur l'accessibilité des lieux publics.",
