@@ -19,6 +19,8 @@
   Règle : pour prévisualiser un worktree, ajouter temporairement une configuration `yarn --cwd .claude/worktrees/<nom> next dev -p 3002`, puis restaurer `launch.json` avec `git checkout` après les tests. Toujours vérifier un texte modifié dans la page avant de juger le rendu.
 - `preview_start` lit le `.claude/launch.json` du dépôt principal, pas celui du worktree. Si le port 3001 est pris, la page servie est celle de `main`, sans aucune erreur.
   Règle : vérifier qu'un changement visible apparaît bien (ex. un titre nouveau) avant de juger le rendu. Pour un worktree, ajouter une config temporaire `yarn --cwd <worktree> next dev -p 3002` au launch.json principal, puis la retirer dès le serveur lancé.
+- L'arrêt du serveur `next start` lancé depuis un worktree a échoué sans que je le voie : le dossier est resté verrouillé et n'a pas pu être supprimé après la fusion.
+  Règle : après tout processus lancé en arrière-plan (serveur, watcher), vérifier son arrêt par l'effet réel (port libre, processus absent), pas par le code de sortie. Ne supprimer un worktree qu'après cette vérification. Sous Windows, passer ces commandes par l'outil PowerShell.
 
 ## Images
 - J'ai réglé `sizes` du portrait sur la largeur de son cadre (384 px). La photo est carrée dans un cadre 4:5 avec `object-cover` : elle est rendue à la hauteur du cadre (478 px). Next servait une image de 384 px agrandie, donc floue.
