@@ -11,8 +11,8 @@ export const experienceCategories: ExperienceCategory[] = [
         preview: "/experiences/partenaires-particuliers-mini.jpg",
         period: "Février – mars 2023",
         tasks: [
-          "Refonte complète du site vitrine de l'entreprise",
-          "Intégration responsive pour tous les formats d'écran",
+          "Refonte du site vitrine de l'entreprise",
+          "Intégration responsive, du mobile à l'ordinateur",
         ],
         stack: ["HTML", "CSS", "JavaScript"],
         url: "https://www.partenaires-particuliers.fr/",
@@ -24,8 +24,8 @@ export const experienceCategories: ExperienceCategory[] = [
         preview: "/experiences/transgourmet-mini.png",
         period: "Juin – juillet 2022",
         tasks: [
-          "Découverte de JavaScript et manipulation du DOM",
-          "Formation OpenClassrooms et premiers scripts dynamiques",
+          "Premiers scripts JavaScript qui modifient le DOM",
+          "Formation JavaScript sur OpenClassrooms",
         ],
         stack: ["HTML", "CSS", "JavaScript"],
         url: "https://www.transgourmet.fr/",

@@ -41,11 +41,11 @@ export const projects: Project[] = [
       site: "https://leagueoflegends-api-frontend.vercel.app/",
     },
     summary:
-      "Application web permettant de rechercher des profils de joueurs League of Legends.",
+      "Application web pour rechercher le profil d'un joueur de League of Legends.",
     highlights: [
-      "Recherche par username et tagline avec affichage dynamique des statistiques de jeu.",
-      "Développement d'une API REST en Node.js/Express pour interagir avec l'API de Riot Games et mise en cache MongoDB.",
-      "Création de l'interface utilisateur en Next.js, Tailwind CSS, React Context et hooks personnalisés pour la gestion des données.",
+      "Recherche par Riot ID (pseudo et tagline), puis affichage des statistiques du joueur.",
+      "API REST en Node.js/Express qui interroge l'API de Riot Games. Les réponses sont mises en cache dans MongoDB.",
+      "Interface en Next.js et Tailwind CSS. Les données passent par React Context et des hooks personnalisés.",
     ],
     stack: [
       "Next.js",
@@ -58,8 +58,7 @@ export const projects: Project[] = [
     ],
     warning: {
       title: "Site non responsive",
-      message:
-        "Consultez-le sur ordinateur pour une meilleure expérience.",
+      message: "Le site s'affiche mal sur mobile : consultez-le sur ordinateur.",
     },
     year: "2025",
   },
@@ -73,11 +72,11 @@ export const projects: Project[] = [
       site: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1764863596/unimap_sggjak.mp4",
     },
     summary:
-      "Application mobile collaborative dédiée à l'accessibilité des lieux publics.",
+      "Application mobile collaborative sur l'accessibilité des lieux publics.",
     highlights: [
-      "Interface développée en React Native/Expo, intégration de Google Maps.",
-      "Authentification sécurisée avec JWT, API REST en Node.js/Express.js.",
-      "Stockage des données dans Redux et MongoDB.",
+      "Interface en React Native avec Expo, carte Google Maps.",
+      "API REST en Node.js/Express.js, authentification par JWT.",
+      "Données stockées dans MongoDB, état de l'application géré avec Redux.",
       "Projet mené en Agile à quatre développeurs. Le code est versionné avec Git.",
     ],
     team: [
@@ -107,23 +106,23 @@ export const projects: Project[] = [
     year: "2025",
   },
   {
-    slug: "portfolio-v2",
-    title: "Portfolio v2",
+    slug: "portfolio",
+    title: "Portfolio",
     image: {
-      light: "/projets/portfolio-v2-white.png",
-      dark: "/projets/portfolio-v2-black.png",
+      light: "/projets/portfolio-white.png",
+      dark: "/projets/portfolio-black.png",
     },
     domain: "matteopiselli.dev",
     links: {
       repo: "https://github.com/MatteoPiselli/portfolio",
       site: "https://matteopiselli.dev",
     },
-    summary:
-      "Application web responsive mettant en avant mes compétences, projets et expériences professionnelles.",
+    summary: "Le site que vous consultez, en Next.js avec l'App Router.",
     highlights: [
-      "Interface responsive en Next.js, TypeScript et Tailwind CSS.",
+      "Pages en TypeScript, styles en Tailwind CSS, mise en page responsive.",
       "Thème clair et thème sombre, sans flash au chargement.",
-      "Formulaire de contact avec Formspree, validation côté client avec des regex.",
+      "Texte principal et secondaire à un contraste d'au moins 7:1 dans les deux thèmes.",
+      "Formulaire de contact envoyé par Formspree, champs validés côté client par des regex.",
     ],
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "Formspree", "Jest"],
     year: "2025",
