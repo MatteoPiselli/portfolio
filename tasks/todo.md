@@ -339,3 +339,18 @@ Avec quatre projets sur trois colonnes, Portfolio v2 restait seul sur sa ligne.
 
 - Cartes de 476 px à 1280 px de large (image servie en 640 px), une colonne de 327 px sur mobile, sans débordement horizontal
 - /simplify : rien à corriger. /security-review : aucune vulnérabilité
+
+# Contenu des données et retrait de « v2 » (21/12/2026)
+
+- [x] « Portfolio v2 » devient « Portfolio » : titre, slug `portfolio`, images `portfolio-white.png` et `portfolio-black.png`
+- [x] Textes de SummonerFinder.gg, Unimap+ et Portfolio réécrits avec /humaniser (participes en -ant, « sécurisée », énumérations retirés)
+- [x] Tâches des deux stages réécrites
+- [x] Entrée Kollek non modifiée : ses textes viennent d'être revus dans la PR de la grille des projets
+- [x] Lint, typecheck, tests, build
+- [x] Carte et modale du Portfolio vérifiées dans le navigateur
+
+## Bilan
+
+- Les faits ajoutés viennent du code : contraste d'au moins 7:1 pour le texte principal et secondaire (mesures du thème Minuit), App Router de Next.js
+- L'année du Portfolio reste 2025, début du projet
+- La capture du Portfolio est ancienne (titre avec emojis) : à refaire dans une autre PR
