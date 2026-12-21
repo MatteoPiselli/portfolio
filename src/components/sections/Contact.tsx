@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { FiCheckCircle } from "react-icons/fi";
 import {
   emptyContactForm,
   hasErrors,
@@ -11,11 +12,12 @@ import {
   type ContactField,
   type ContactForm,
 } from "@/lib/validation";
+import Section from "@/components/ui/Section";
 
 const FORMSPREE_FORM_ID = process.env.NEXT_PUBLIC_FORM_ID ?? "";
 
 const fieldClassName =
-  "w-full rounded-lg border border-input-border bg-input p-3 text-main placeholder:text-muted focus:border-input-focus focus:ring-2 focus:ring-input-focus focus:outline-hidden";
+  "w-full rounded-lg border border-line bg-card px-3.5 py-2.5 text-[15px] text-main transition-colors placeholder:text-muted hover:border-muted/40 focus:border-accent focus-visible:outline-none focus:ring-2 focus:ring-accent/25 aria-invalid:border-danger";
 
 const fields: {
   name: ContactField;
@@ -25,7 +27,7 @@ const fields: {
 }[] = [
   { name: "name", label: "Nom", type: "text", placeholder: "Votre nom" },
   { name: "email", label: "Email", type: "email", placeholder: "votre@email.com" },
-  { name: "message", label: "Message", type: "textarea", placeholder: "Votre message..." },
+  { name: "message", label: "Message", type: "textarea", placeholder: "Votre message" },
 ];
 
 export default function Contact() {
@@ -48,29 +50,24 @@ export default function Contact() {
   };
 
   return (
-    <section
+    <Section
       id="contact"
-      className="relative flex min-h-screen w-full flex-col items-center bg-linear-to-t bg-fade px-6 py-20 text-main"
+      title={"On travaille ensemble\u00a0?"}
+      subtitle="Une mission, un projet ou une question : écrivez-moi via ce formulaire"
     >
-      <h2 className="mb-4 text-center text-3xl font-bold md:text-4xl">On travaille ensemble ?</h2>
-      <p className="mb-10 max-w-xl text-center text-lg">
-        N&apos;hésitez pas à m&apos;écrire via ce formulaire !
-      </p>
-
       {state.succeeded ? (
         <div
           role="status"
-          className="z-10 animate-fade-in rounded-xl bg-success p-6 text-white text-center shadow-xl"
+          className="flex max-w-xl animate-fade-in gap-4 rounded-2xl border border-line bg-card p-6"
         >
-          <h3 className="mb-2 text-2xl font-bold">Merci pour votre message !</h3>
-          <p>Je vous répondrai dès que possible.</p>
+          <FiCheckCircle aria-hidden size={20} className="mt-0.5 shrink-0 text-success" />
+          <div>
+            <h3 className="font-medium">Merci pour votre message</h3>
+            <p className="mt-1 text-[15px] text-secondary">Je vous réponds dès que possible.</p>
+          </div>
         </div>
       ) : (
-        <form
-          onSubmit={handleSubmit}
-          noValidate
-          className="z-10 w-full max-w-xl animate-fade-in space-y-6"
-        >
+        <form onSubmit={handleSubmit} noValidate className="grid max-w-xl gap-5 sm:grid-cols-2">
           {fields.map(({ name, label, type, placeholder }) => {
             const errorId = `${name}-error`;
             const inputProps = {
@@ -86,17 +83,17 @@ export default function Contact() {
             };
 
             return (
-              <div key={name}>
+              <div key={name} className={type === "textarea" ? "sm:col-span-2" : undefined}>
                 <label htmlFor={name} className="mb-2 block text-sm font-medium">
                   {label}
                 </label>
                 {type === "textarea" ? (
-                  <textarea rows={5} {...inputProps} />
+                  <textarea rows={6} {...inputProps} className={`${fieldClassName} resize-y`} />
                 ) : (
                   <input type={type} {...inputProps} />
                 )}
                 {errors[name] && (
-                  <p id={errorId} className="mt-1 text-sm text-danger">
+                  <p id={errorId} className="mt-1.5 text-sm text-danger">
                     {errors[name]}
                   </p>
                 )}
@@ -105,15 +102,13 @@ export default function Contact() {
             );
           })}
 
-          <button
-            type="submit"
-            disabled={state.submitting}
-            className="w-full rounded-xl bg-submit px-6 py-3 font-semibold text-main-inverse transition enabled:hover:bg-submit-hover disabled:cursor-not-allowed disabled:opacity-50"
-          >
-            {state.submitting ? "Envoi en cours..." : "Envoyer"}
-          </button>
+          <div className="sm:col-span-2">
+            <button type="submit" disabled={state.submitting} className="btn-primary">
+              {state.submitting ? "Envoi en cours…" : "Envoyer"}
+            </button>
+          </div>
         </form>
       )}
-    </section>
+    </Section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
-import { FaTimes } from "react-icons/fa";
+import { FiX } from "react-icons/fi";
 import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
 interface ModalProps {
@@ -34,21 +34,22 @@ export default function Modal({ title, onClose, children }: ModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="relative max-h-[95vh] w-full max-w-lg animate-fade-in overflow-y-auto rounded-2xl bg-card p-4 text-main shadow-2xl scrollbar-subtle md:max-h-[90vh] md:p-8"
+        className="relative max-h-[95vh] w-full max-w-xl animate-fade-in overflow-y-auto rounded-2xl border border-line bg-card p-6 text-main shadow-overlay scrollbar-subtle md:max-h-[90vh] md:p-8"
       >
-        <button
-          ref={closeButtonRef}
-          type="button"
-          onClick={onClose}
-          aria-label="Fermer"
-          className="absolute top-3 right-3 z-10 text-secondary transition hover:text-main md:top-4 md:right-4"
-        >
-          <FaTimes aria-hidden size={20} />
-        </button>
-
-        <h3 id={titleId} className="mb-3 pr-8 text-xl font-bold md:mb-4 md:text-2xl">
-          {title}
-        </h3>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <h3 id={titleId} className="text-xl font-medium">
+            {title}
+          </h3>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            onClick={onClose}
+            aria-label="Fermer"
+            className="icon-button -mr-2"
+          >
+            <FiX aria-hidden size={18} />
+          </button>
+        </div>
 
         {children}
       </div>

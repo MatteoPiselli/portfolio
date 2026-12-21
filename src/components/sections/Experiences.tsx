@@ -1,95 +1,70 @@
 import Image from "next/image";
+import { FiArrowUpRight } from "react-icons/fi";
 import { experienceCategories } from "@/data/experiences";
+import DashList from "@/components/ui/DashList";
 import ExternalLink from "@/components/ui/ExternalLink";
+import Section from "@/components/ui/Section";
+import TagList from "@/components/ui/TagList";
 import type { Experience } from "@/types";
 
-function ExperienceCard({ experience }: { experience: Experience }) {
+function ExperienceRow({ experience }: { experience: Experience }) {
   const { title, company, logo, preview, period, tasks, stack, url } = experience;
 
   return (
-    <article className="rounded-2xl bg-card p-6 shadow-lg transition-shadow hover:shadow-xl md:w-1/2">
-      {/* En-tête */}
-      <div className="mb-6 flex items-center space-x-4">
-        <div className="relative h-14 w-14 shrink-0">
-          <Image
-            src={logo}
-            alt={`Logo ${company}`}
-            fill
-            sizes="56px"
-            className="rounded-lg object-contain"
-          />
-        </div>
-        <div>
-          <h3 className="text-xl font-bold">{title}</h3>
-          <p className="text-lg">{company}</p>
-          <p className="text-sm text-secondary">{period}</p>
-        </div>
-      </div>
+    <li className="grid gap-4 py-8 md:grid-cols-[180px_1fr] md:gap-8">
+      <p className="font-mono text-[13px] text-muted md:pt-2.5">{period}</p>
 
-      {/* Missions réalisées */}
-      <div className="mb-6">
-        <h4 className="mb-3 text-lg font-semibold">📌 Missions réalisées :</h4>
-        <ul className="space-y-2">
-          {tasks.map((task) => (
-            <li key={task} className="flex items-start">
-              <span className="mr-2" aria-hidden>
-                ✅
-              </span>
-              <span>{task}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <p className="mb-6 text-sm font-semibold">
-        <span className="underline">Stack technique</span> : {stack}
-      </p>
-
-      {/* Lien et aperçu */}
-      <div className="flex items-center space-x-4">
-        <div className="relative h-14 w-24 overflow-hidden rounded-lg">
-          <Image
-            src={preview}
-            alt={`Aperçu du site ${company}`}
-            fill
-            sizes="96px"
-            className="object-cover"
-          />
+      <article>
+        <div className="flex items-center gap-4">
+          <div className="relative size-10 shrink-0 overflow-hidden rounded-lg border border-line bg-white">
+            <Image src={logo} alt={`Logo ${company}`} fill sizes="40px" className="object-contain p-1" />
+          </div>
+          <div>
+            <h4 className="text-lg font-medium">{title}</h4>
+            <p className="text-[15px] text-secondary">{company}</p>
+          </div>
         </div>
+
+        <DashList items={tasks} className="mt-5" />
+
+        <div className="mt-5">
+          <TagList items={stack} label="Stack technique" />
+        </div>
+
         <ExternalLink
           href={url}
-          className="flex items-center text-link italic transition duration-200 hover:scale-105 hover:opacity-70"
+          className="group mt-6 inline-flex items-center gap-3 rounded-lg text-sm text-accent"
         >
-          Voir le site web ←
+          <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-md border border-line">
+            <Image src={preview} alt="" fill sizes="80px" className="object-cover" />
+          </span>
+          <span className="group-hover:underline">
+            Voir le site de {company}
+            <FiArrowUpRight aria-hidden size={16} className="ml-1 inline align-[-3px]" />
+          </span>
         </ExternalLink>
-      </div>
-    </article>
+      </article>
+    </li>
   );
 }
 
 export default function Experiences() {
   return (
-    <section id="experiences" className="relative min-h-screen w-full bg-surface text-main">
-      <div className="relative z-10 mx-auto max-w-7xl px-4 pt-24">
-        <h2 className="mb-12 text-center text-3xl font-bold md:text-4xl">
-          Expériences Professionnelles
-        </h2>
-
-        <div className="mx-auto mt-24 max-w-4xl">
-          {experienceCategories.map(({ name, experiences }) => (
-            <div key={name}>
-              <h3 className="mb-8 border-b-2 border-line pb-2 text-2xl font-semibold">
-                {name}
-              </h3>
-              <div className="space-y-8 md:flex md:gap-4 md:space-y-0">
-                {experiences.map((experience) => (
-                  <ExperienceCard key={experience.company} experience={experience} />
-                ))}
-              </div>
-            </div>
-          ))}
+    <Section
+      id="experiences"
+      title="Expériences"
+      subtitle="Mes premières expériences en entreprise, en développement web"
+    >
+      {experienceCategories.map(({ name, experiences }) => (
+        <div key={name}>
+          <h3 className="text-sm font-medium text-muted">{name}</h3>
+          <ol className="mt-4 divide-y divide-line border-y border-line">
+            {experiences.map((experience) => (
+              <ExperienceRow key={experience.company} experience={experience} />
+            ))}
+          </ol>
         </div>
-      </div>
-    </section>
+      ))}
+    </Section>
   );
 }

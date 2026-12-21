@@ -1,6 +1,6 @@
 "use client";
 
-import { FaArrowUp } from "react-icons/fa";
+import { FiArrowUp } from "react-icons/fi";
 import { useScrollVisibility } from "@/hooks/useScrollVisibility";
 
 export default function ScrollToTop() {
@@ -11,11 +11,14 @@ export default function ScrollToTop() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+      }}
       aria-label="Remonter en haut de la page"
-      className="fixed right-8 bottom-8 z-10 hidden rounded-full bg-linear-to-b bg-fade p-3 text-main shadow-lg transition-colors duration-300 hover:text-hover md:block"
+      className="icon-button fixed right-6 bottom-6 z-10 hidden size-10 animate-fade-in border border-line bg-card md:flex"
     >
-      <FaArrowUp aria-hidden className="h-5 w-5" />
+      <FiArrowUp aria-hidden size={18} />
     </button>
   );
 }

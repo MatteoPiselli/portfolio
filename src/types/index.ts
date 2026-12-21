@@ -46,7 +46,12 @@ export interface Project {
   slug: string;
   title: string;
   image: ThemedImageSource;
-  details: string[];
+  /** Adresse affichée dans la barre de la fenêtre de l'aperçu. Sans adresse, on affiche « Application mobile ». */
+  domain?: string;
+  /** Phrase d'introduction affichée en tête de la modale. */
+  summary: string;
+  /** Points clés, affichés en liste sous l'introduction. */
+  highlights: string[];
   stack: string[];
   links: ProjectLinks;
   team?: TeamMember[];
@@ -62,7 +67,7 @@ export interface Experience {
   preview: string;
   period: string;
   tasks: string[];
-  stack: string;
+  stack: string[];
   url: string;
 }
 

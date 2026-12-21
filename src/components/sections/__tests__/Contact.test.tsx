@@ -55,6 +55,6 @@ describe("Contact", () => {
   it("affiche le message de remerciement après l'envoi", () => {
     mockState.succeeded = true;
     render(<Contact />);
-    expect(screen.getByRole("status")).toHaveTextContent("Merci pour votre message !");
+    expect(screen.getByRole("status")).toHaveTextContent("Merci pour votre message");
   });
 });
