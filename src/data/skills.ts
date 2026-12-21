@@ -12,48 +12,38 @@ import {
 } from "react-icons/si";
 import type { SkillCategory } from "@/types";
 
-// Le logo Expo est noir : on le pose sur une pastille pour qu'il reste lisible
-const expoIconClassName = "bg-inverse rounded-full p-2";
-
+// Trois couches, de l'interface jusqu'au déploiement
 export const skillCategories: SkillCategory[] = [
   {
-    name: "Frontend",
+    name: "Interface",
+    description: "Applications web et mobiles",
     skills: [
       { name: "React", icon: FaReact },
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Typescript", icon: SiTypescript },
+      { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind CSS", icon: SiTailwindcss },
-    ],
-  },
-  {
-    name: "Mobile",
-    skills: [
       { name: "React Native", icon: FaReact },
-      { name: "Expo", icon: SiExpo, iconClassName: expoIconClassName },
+      { name: "Expo", icon: SiExpo, onBadge: true },
     ],
   },
   {
-    name: "Backend",
+    name: "Serveur et données",
+    description: "API REST et base NoSQL",
     skills: [
       { name: "Node.js", icon: FaNodeJs },
       { name: "Express.js", icon: SiExpress },
+      { name: "MongoDB", icon: SiMongodb },
     ],
   },
   {
-    name: "Database",
-    skills: [{ name: "MongoDB", icon: SiMongodb }],
-  },
-  {
-    name: "Outils",
+    name: "Workflow",
+    description: "Du design au déploiement",
     skills: [
+      { name: "Figma", icon: SiFigma },
       { name: "Git/GitHub", icon: FaGithub },
       { name: "Copilot", icon: SiGithubcopilot },
       { name: "Vercel", icon: SiVercel },
-      { name: "Expo Go", icon: SiExpo, iconClassName: expoIconClassName },
+      { name: "Expo Go", icon: SiExpo, onBadge: true },
     ],
-  },
-  {
-    name: "Design",
-    skills: [{ name: "Figma", icon: SiFigma }],
   },
 ];

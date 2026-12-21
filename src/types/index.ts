@@ -19,12 +19,14 @@ export interface SocialLink {
 export interface Skill {
   name: string;
   icon: IconType;
-  /** Classes en plus pour l'icône (ex. pastille de fond pour Expo). */
-  iconClassName?: string;
+  /** Logo sombre (ex. Expo) : affiché sur une pastille pour rester lisible. */
+  onBadge?: boolean;
 }
 
 export interface SkillCategory {
   name: string;
+  /** Courte phrase de contexte affichée sous le titre. */
+  description: string;
   skills: Skill[];
 }
 

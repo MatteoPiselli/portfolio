@@ -15,6 +15,8 @@
   Règle : vérifier le champ `engines` des dépendances avant une montée de version majeure.
 - Un nouveau worktree n'a ni `node_modules` ni `.env.local` (ignoré par git) : la page plante (Formspree sans ID, erreur 500).
   Règle : dans un worktree, lancer `yarn install --frozen-lockfile` et copier `.env.local` depuis le dépôt principal avant de démarrer le serveur. Le port 3001 peut déjà être pris par une autre session.
+- `preview_start` lit le `.claude/launch.json` du dépôt principal, pas celui du worktree. Si le port 3001 est pris, la page servie est celle de `main`, sans aucune erreur.
+  Règle : vérifier qu'un changement visible apparaît bien (ex. un titre nouveau) avant de juger le rendu. Pour un worktree, ajouter une config temporaire `yarn --cwd <worktree> next dev -p 3002` au launch.json principal, puis la retirer dès le serveur lancé.
 
 ## Vérification visuelle
 - Après une modification à chaud, une mesure de mise en page (`scrollWidth`…) peut être périmée.

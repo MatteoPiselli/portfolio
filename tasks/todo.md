@@ -164,3 +164,35 @@ Branche `fix/debordement-h3-gris`, dans le worktree `.claude/worktrees/fix-h3-gr
 - [x] Section Stack : ajout de `px-4` comme les autres sections (cause racine : la grille touchait le bord de l'écran)
 - [x] Voile des modales et des avertissements sur image : noir → nouveau token fixe `scrim` (`#060a14`), opacités inchangées ; texte `white/80`
 - [x] Vérifié : pas de défilement horizontal à 375, 756, 790, 1009 et 1589 px ; couleurs calculées dans le navigateur ; typecheck, lint, 34 tests, build
+
+---
+
+# Section Stack : colonnes par couche (21/12/2026)
+
+Branche `feat/stack-par-couches`, dans le worktree `.claude/worktrees/stack-par-couches`.
+Maquette retenue : option 5, « Colonnes par couche » (`design/stack-technique/5-colonnes-par-couche.svg` dans le dépôt principal, non commité).
+
+## Spécification
+- Trois cartes côte à côte en desktop (`md:grid-cols-3`), empilées en mobile.
+- Chaque carte : barre d'accent, numéro (01, 02, 03), titre `h3`, phrase de contexte, séparateur, puis la liste des technos (icône + nom).
+  - **01 Interface** (« Applications web et mobiles ») : React, Next.js, TypeScript, Tailwind CSS, React Native, Expo
+  - **02 Serveur et données** (« API REST et base NoSQL ») : Node.js, Express.js, MongoDB
+  - **03 Workflow** (« Du design au déploiement ») : Figma, Git/GitHub, Copilot, Vercel, Expo Go
+- Desktop uniquement : petite flèche décorative (`aria-hidden`) entre les cartes, pour figurer le passage d'une couche à l'autre.
+- Uniquement des tokens du thème (`bg-card`, `border-input-border`, `text-secondary`, `bg-accent`…) : les thèmes clair et sombre suivent sans code en plus.
+- Accessibilité : `h3` par carte, listes `ul`/`li`, icônes `aria-hidden`.
+
+## Étapes
+- [x] Préparer le worktree : `yarn install --frozen-lockfile` et copie de `.env.local`
+- [x] Données : `src/data/skills.ts` regroupé en 3 couches, champ `description` ajouté au type `SkillCategory`
+- [x] Composant : réécrire `src/components/sections/Skills.tsx` selon la spécification
+- [x] Test : `src/components/sections/__tests__/Skills.test.tsx` (3 titres de couche, toutes les technos rendues, icônes masquées aux lecteurs d'écran)
+- [x] Vérifier : typecheck, lint, tests, build, et navigateur en sombre et clair, à 375, 768, 1024 et 1440 px (pas de défilement horizontal)
+- [x] /simplify puis /security-review, puis commit, push et PR en français
+- [ ] Après la fusion : supprimer la branche et le worktree, revenir sur `main`, et supprimer le dossier `design/` des maquettes
+
+## Bilan
+- Grille : une colonne centrée (`max-w-md`) sous 1024 px, trois colonnes à partir de `lg`. À 768 px, les trois colonnes faisaient 222 px et « Tailwind CSS » passait sur deux lignes.
+- /simplify : `iconClassName` (chaîne Tailwind dans les données) remplacé par `onBadge`. Le composant gère la pastille (28 px) et la taille du logo (16 px). L'écart de la grille est déclaré une seule fois (`--cards-gap`) et la flèche se centre dessus, quelle que soit sa taille. Commentaire redondant et cast du test retirés.
+- /security-review : aucun constat (données statiques, rendu échappé par React).
+- Vérifié : typecheck, lint, 37 tests (3 nouveaux), build ; navigateur en sombre et clair à 375, 768, 1024 et 1440 px, sans défilement horizontal ni erreur console.
