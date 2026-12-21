@@ -36,7 +36,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             <span key={dot} className="size-2 rounded-full bg-raised" />
           ))}
         </span>
-        <span className="truncate font-mono text-xs text-muted">
+        <span className="truncate font-mono text-xs text-secondary">
           {project.domain ?? "Application mobile"}
         </span>
       </div>
@@ -48,7 +48,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
       <div className="flex flex-1 flex-col border-t border-line p-5">
         <div className="flex items-baseline justify-between gap-4">
           <h3 className="text-lg font-medium">{project.title}</h3>
-          <span className="font-mono text-xs text-muted tabular-nums">{project.year}</span>
+          <span className="font-mono text-xs text-secondary tabular-nums">{project.year}</span>
         </div>
         <div className="mt-3">
           <TagList items={project.stack} label="Stack technique" />
@@ -98,7 +98,7 @@ function ProjectDetails({ project }: { project: Project }) {
         {project.highlights.length > 0 && <DashList items={project.highlights} className="mt-4" />}
         {project.team && (
           <p className="mt-4 text-sm text-secondary">
-            <span className="text-muted">Développeurs</span>
+            Développeurs
             {" · "}
             {project.team.map(({ name, linkedin }, index) => (
               <span key={name}>
@@ -124,10 +124,10 @@ function ProjectDetails({ project }: { project: Project }) {
             title={title}
             className="flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-sm transition-colors hover:bg-raised"
           >
-            <Icon aria-hidden size={16} strokeWidth={1.75} className="text-muted" /> {label}
+            <Icon aria-hidden size={16} strokeWidth={1.75} className="text-secondary" /> {label}
           </ExternalLink>
         ))}
-        <span className="ml-auto font-mono text-xs text-muted tabular-nums">{project.year}</span>
+        <span className="ml-auto font-mono text-xs text-secondary tabular-nums">{project.year}</span>
       </div>
     </>
   );

@@ -24,7 +24,7 @@ export default function Footer() {
       </div>
 
       <div className="shell mt-8 flex items-center justify-between">
-        <p className="font-mono text-xs text-muted tabular-nums">
+        <p className="font-mono text-xs text-secondary tabular-nums">
           © {new Date().getFullYear()} {site.name}
         </p>
         <div className="-mr-2">

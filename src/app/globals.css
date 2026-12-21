@@ -4,21 +4,40 @@
 /* Le mode sombre suit l'attribut data-theme posé sur <html> */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* Thème « Minuit » : une rampe de neutres teintés bleu nuit, trois rôles de texte
-   et un seul accent bleu, accordé à la lumière de la photo de profil.
-   Couleurs du thème clair, exposées comme utilitaires Tailwind : bg-card, text-main, border-line… */
+/* Thème « Minuit » : une échelle de 12 neutres teintés bleu nuit, rangée selon les rôles
+   de Radix Colors (1-2 fonds, 3-5 composants, 6-8 bordures, 9-10 aplats, 11-12 texte).
+   Les étapes 8 et 11 sont plus contrastées que chez Radix : bordures de champs à 3:1 et
+   texte secondaire à 7:1 minimum (WCAG), dans les deux thèmes. L'échelle reste complète,
+   même les étapes encore inutilisées (4, 5, 7). L'étape 9 est la même dans les deux thèmes. */
 @theme {
-  --color-body: #f5f7fa;
+  --color-minuit-1: #f9fbfe;
+  --color-minuit-2: #f4f7fc;
+  --color-minuit-3: #e9eef6;
+  --color-minuit-4: #e0e7f1;
+  --color-minuit-5: #d6dfec;
+  --color-minuit-6: #cdd7e6;
+  --color-minuit-7: #bcc8db;
+  --color-minuit-8: #8393ac;
+  --color-minuit-9: #70819c;
+  --color-minuit-10: #65758f;
+  --color-minuit-11: #3c4e69;
+  --color-minuit-12: #0c1626;
+
+  /* Rôles, exposés comme utilitaires Tailwind : bg-card, text-main, border-line… */
+  --color-body: var(--color-minuit-2);
   --color-card: #ffffff;
-  --color-raised: #eceff4;
-  --color-main: #0b1424;
-  --color-secondary: #4a5b75;
-  --color-muted: #5d6f8a;
-  /* Filet : le texte principal à 10 % */
-  --color-line: rgb(11 20 36 / 0.1);
-  --color-accent: #1a62c9;
-  --color-danger: #dc2626;
-  --color-success: #16a34a;
+  --color-raised: var(--color-minuit-3);
+  --color-main: var(--color-minuit-12);
+  /* Deux niveaux de texte : main pour le contenu, secondary pour tout le reste */
+  --color-secondary: var(--color-minuit-11);
+  /* Filet décoratif, puis champs de saisie : bordure, bordure au survol, texte d'exemple */
+  --color-line: var(--color-minuit-6);
+  --color-field: var(--color-minuit-8);
+  --color-field-hover: var(--color-minuit-9);
+  --color-placeholder: var(--color-minuit-10);
+  --color-accent: #1757b5;
+  --color-danger: #b91c1c;
+  --color-success: #166534;
   /* Voile sombre fixe (identique dans les deux thèmes) : fond des modales et des avertissements sur image */
   --color-scrim: #060a14;
 
@@ -54,13 +73,19 @@
 /* Thème sombre : on ne redéfinit que les valeurs */
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-body: #070b14;
-  --color-card: #0d1525;
-  --color-raised: #152036;
-  --color-main: #e6edf7;
-  --color-secondary: #9aabc3;
-  --color-muted: #7487a3;
-  --color-line: rgb(230 237 247 / 0.08);
+  --color-minuit-1: #040811;
+  --color-minuit-2: #08111e;
+  --color-minuit-3: #0f1b2d;
+  --color-minuit-4: #152338;
+  --color-minuit-5: #1c2c44;
+  --color-minuit-6: #25364f;
+  --color-minuit-7: #374863;
+  --color-minuit-8: #53647f;
+  --color-minuit-10: #7c8da8;
+  --color-minuit-11: #b0bfd5;
+  --color-minuit-12: #e6ecf3;
+  --color-body: var(--color-minuit-1);
+  --color-card: var(--color-minuit-2);
   --color-accent: #5aa9ff;
   --color-danger: #f87171;
   --color-success: #4cc38a;
@@ -68,7 +93,7 @@
 
 /* Barre de défilement discrète des zones scrollables */
 @utility scrollbar-subtle {
-  @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-muted;
+  @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-field;
 }
 
 /* Étiquette de techno, écrite comme un token de code : la signature du site */
