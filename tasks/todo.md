@@ -396,3 +396,16 @@ L'aperçu du Portfolio montrait encore l'ancien titre avec des emojis.
 - Captures prises avec Chrome headless piloté par le protocole DevTools : le thème est posé dans le `localStorage` avant le rechargement, puis vérifié sur `data-theme`
 - Fichiers de 269 Ko au lieu de 147 Ko, sans effet pour les visiteurs : `next/image` sert une version de 640 px
 - /simplify : rien à examiner (diff binaire). /security-review : aucune vulnérabilité, PNG sans métadonnées
+
+# Photo de profil en favicon (24/12/2026)
+
+- [x] `src/app/favicon.ico` généré depuis `public/portrait.webp`, recadré sur le visage dans un cercle
+- [x] Quatre tailles dans le fichier : 16, 32, 48 et 96 px
+- [x] Lint, typecheck, tests, build
+- [x] Icône servie vérifiée dans le navigateur
+
+## Bilan
+
+- Recadrage sur le visage : avec la photo entière, il serait trop petit dans un onglet
+- Fichier de 31 Ko au lieu de 26 Ko. Une taille de 256 px le faisait monter à 133 Ko, elle est retirée
+- /simplify et /security-review : rien à signaler (aucun code dans le diff)
