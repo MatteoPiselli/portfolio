@@ -1,14 +1,17 @@
-import { FaGithub, FaNodeJs, FaReact } from "react-icons/fa";
+import { FaGithub, FaNodeJs, FaReact, FaVial } from "react-icons/fa";
 import {
+  SiClaudecode,
   SiExpo,
   SiExpress,
   SiFigma,
-  SiGithubcopilot,
+  SiGithubactions,
+  SiJest,
   SiMongodb,
   SiNextdotjs,
   SiTailwindcss,
   SiTypescript,
   SiVercel,
+  SiZod,
 } from "react-icons/si";
 import type { SkillCategory } from "@/types";
 
@@ -33,17 +36,21 @@ export const skillCategories: SkillCategory[] = [
       { name: "Node.js", icon: FaNodeJs },
       { name: "Express.js", icon: SiExpress },
       { name: "MongoDB", icon: SiMongodb },
+      { name: "Zod", icon: SiZod },
     ],
   },
   {
-    name: "Workflow",
-    description: "Du design au déploiement",
+    name: "Tests et outils",
+    description: "De la maquette au déploiement",
     skills: [
-      { name: "Figma", icon: SiFigma },
+      { name: "Jest", icon: SiJest },
+      // Supertest n'a pas de logo dans react-icons : icône générique de test
+      { name: "Supertest", icon: FaVial },
+      { name: "GitHub Actions", icon: SiGithubactions },
       { name: "Git/GitHub", icon: FaGithub },
-      { name: "Copilot", icon: SiGithubcopilot },
       { name: "Vercel", icon: SiVercel },
-      { name: "Expo Go", icon: SiExpo, onBadge: true },
+      { name: "Figma", icon: SiFigma },
+      { name: "Claude Code", icon: SiClaudecode },
     ],
   },
 ];
