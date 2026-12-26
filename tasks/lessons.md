@@ -57,3 +57,7 @@
   Règle : la langue d'un texte public suit ses lecteurs. Le README du profil GitHub s'écrit en anglais ; les réponses à Matteo et les PR restent en français.
 - Matteo a demandé un emoji devant chaque titre de section et de projet de ce README.
   Règle : exception à « pas d'emoji », limitée aux titres du README du profil.
+
+## Périmètre d'une fonctionnalité
+- Pour la version anglaise, j'avais mis les vidéos de démo et les captures hors périmètre dans le plan. Matteo a demandé de les faire aussi.
+  Règle : traduire le site, c'est traduire tout ce que le visiteur voit, images et vidéos comprises. Si une partie semble coûteuse, poser la question avant de l'exclure du plan.
