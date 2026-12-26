@@ -38,7 +38,7 @@ describe("Projects", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
-  it("affiche l'avertissement et l'équipe seulement pour les projets concernés", async () => {
+  it("affiche l'équipe seulement pour les projets concernés", async () => {
     const user = userEvent.setup();
     render(<Projects />);
     const openProject = (title: string) => {
@@ -46,13 +46,11 @@ describe("Projects", () => {
       return user.click(within(card).getByRole("button", { name: /en savoir plus/i }));
     };
 
-    await openProject("SummonerFinder.gg"); // avertissement, pas d'équipe
-    expect(screen.getByText(/site non responsive/i)).toBeInTheDocument();
+    await openProject("SummonerFinder.gg"); // projet personnel
     expect(screen.queryByText(/^Développeurs/)).not.toBeInTheDocument();
     await user.keyboard("{Escape}");
 
-    await openProject("Unimap+"); // équipe, pas d'avertissement
+    await openProject("Unimap+"); // projet d'équipe
     expect(screen.getByText(/^Développeurs/)).toBeInTheDocument();
-    expect(screen.queryByText(/site non responsive/i)).not.toBeInTheDocument();
   });
 });

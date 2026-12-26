@@ -35,7 +35,7 @@ export interface ProjectLinks {
   repoFront?: string;
   repoBack?: string;
   site?: string;
-  /** Vidéo de démo, quand le projet n'est pas en ligne. */
+  /** Vidéo de démo, quand le projet n'est pas en ligne ou que son accès est privé. */
   demo?: string;
 }
 
@@ -57,8 +57,6 @@ export interface Project {
   stack: string[];
   links: ProjectLinks;
   team?: TeamMember[];
-  /** Avertissement affiché sur l'image dans la modale. */
-  warning?: { title: string; message: string };
   year: string;
 }
 
