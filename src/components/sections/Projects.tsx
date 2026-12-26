@@ -82,16 +82,8 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 function ProjectDetails({ project }: { project: Project }) {
   return (
     <>
-      <div className="relative overflow-hidden rounded-lg border border-line leading-0">
+      <div className="overflow-hidden rounded-lg border border-line leading-0">
         <ProjectPreview project={project} sizes="(min-width: 768px) 512px, 100vw" />
-        {project.warning && (
-          <div className="absolute inset-0 flex items-center justify-center bg-scrim/75 p-4">
-            <div className="text-center leading-normal">
-              <p className="text-sm font-medium text-white md:text-base">{project.warning.title}</p>
-              <p className="mt-1 text-xs text-white/75 md:text-sm">{project.warning.message}</p>
-            </div>
-          </div>
-        )}
       </div>
 
       <div className="mt-6 max-h-[35vh] overflow-y-auto pr-2 text-[15px]/relaxed scrollbar-subtle md:max-h-[40vh]">

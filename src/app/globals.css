@@ -38,7 +38,7 @@
   --color-accent: #1757b5;
   --color-danger: #b91c1c;
   --color-success: #166534;
-  /* Voile sombre fixe (identique dans les deux thèmes) : fond des modales et des avertissements sur image */
+  /* Voile sombre fixe (identique dans les deux thèmes) : fond des modales */
   --color-scrim: #060a14;
 
   /* Une seule courbe pour tout le mouvement */

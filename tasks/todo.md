@@ -409,3 +409,22 @@ L'aperçu du Portfolio montrait encore l'ancien titre avec des emojis.
 - Recadrage sur le visage : avec la photo entière, il serait trop petit dans un onglet
 - Fichier de 31 Ko au lieu de 26 Ko. Une taille de 256 px le faisait monter à 133 Ko, elle est retirée
 - /simplify et /security-review : rien à signaler (aucun code dans le diff)
+
+# Fiche SummonerFinder et vidéo de démo (26/12/2026)
+
+L'app a été réécrite et son accès est privé (connexion Discord). Le lien « Site » menait à une page de connexion.
+
+- [x] Tags repris des `package.json`, des workflows et des README des deux dépôts
+- [x] Résumé, points clés et année mis à jour, avertissement « non responsive » retiré du code
+- [x] Vidéo Remotion de 57 s, dans `Desktop/dev/summonerfinder/demo-video/`
+- [x] Miniature `public/projets/summoner-finder.png` : écran d'ouverture de la vidéo, 1400 × 700
+- [x] Lint, typecheck, 38 tests, build
+- [x] Lien `links.demo` à la place de `links.site`, avec l'URL Cloudinary
+- [x] Rendu vérifié : carte et modale, dans les deux thèmes, sur ordinateur et mobile
+
+## Bilan
+
+- Captures faites sur le vrai front et le vrai back, avec une base en mémoire et des joueurs fictifs
+- La première requête vers une vidéo Cloudinary en `f_auto,q_auto` peut annoncer une durée fausse (2,6 s ici), le temps que la version compressée soit prête. À la requête suivante, la durée est bonne (57,5 s)
+- /simplify : deux commentaires mis à jour (`demo` dans les types, `scrim` dans `globals.css`)
+- /security-review : aucune vulnérabilité, PNG sans métadonnées
