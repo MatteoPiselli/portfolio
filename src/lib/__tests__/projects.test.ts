@@ -1,5 +1,5 @@
 import { projects } from "@/data/projects";
-import { getMainLink, getProjectLinks } from "@/lib/projects";
+import { getMainLinks, getProjectLinks } from "@/lib/projects";
 import type { Project } from "@/types";
 
 const baseProject: Project = {
@@ -14,24 +14,34 @@ const baseProject: Project = {
 };
 
 describe("getProjectLinks", () => {
-  it("retourne les liens dans l'ordre front, back, code, site", () => {
+  it("retourne les liens dans l'ordre front, back, code, site, démo", () => {
     const links = getProjectLinks({
       ...baseProject,
-      links: { site: "https://s", repo: "https://c", repoBack: "https://b", repoFront: "https://f" },
+      links: {
+        demo: "https://d",
+        site: "https://s",
+        repo: "https://c",
+        repoBack: "https://b",
+        repoFront: "https://f",
+      },
     });
-    expect(links.map((link) => link.label)).toEqual(["Front", "Back", "Code", "Site"]);
+    expect(links.map((link) => link.label)).toEqual(["Front", "Back", "Code", "Site", "Démo"]);
   });
 
   it("ignore les liens absents", () => {
     expect(getProjectLinks(baseProject)).toEqual([]);
     expect(getProjectLinks({ ...baseProject, links: { site: "https://s" } })).toHaveLength(1);
   });
+});
 
-  it("affiche la vidéo sous le libellé Démo quand il n'y a pas de site", () => {
-    const demo = { ...baseProject, links: { demo: "https://d" } };
-    expect(getMainLink(demo)?.label).toBe("Démo");
-    expect(getProjectLinks(demo).map((link) => link.label)).toEqual(["Démo"]);
-    expect(getMainLink({ ...baseProject, links: { site: "https://s", demo: "https://d" } })?.label).toBe("Site");
+describe("getMainLinks", () => {
+  const labels = (links: Project["links"]) =>
+    getMainLinks({ ...baseProject, links }).map((link) => link.label);
+
+  it("met en avant le site et la démo, sans les liens vers le code", () => {
+    expect(labels({ repo: "https://c", site: "https://s", demo: "https://d" })).toEqual(["Site", "Démo"]);
+    expect(labels({ demo: "https://d" })).toEqual(["Démo"]);
+    expect(labels({ repo: "https://c" })).toEqual([]);
   });
 });
 

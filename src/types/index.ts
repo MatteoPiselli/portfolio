@@ -35,7 +35,7 @@ export interface ProjectLinks {
   repoFront?: string;
   repoBack?: string;
   site?: string;
-  /** Vidéo de démo, quand le projet n'est pas en ligne ou que son accès est privé. */
+  /** Vidéo de démo, affichée en plus du site quand le projet a les deux. */
   demo?: string;
 }
 

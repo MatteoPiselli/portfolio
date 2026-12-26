@@ -38,6 +38,7 @@ export const projects: Project[] = [
     links: {
       repoFront: "https://github.com/MatteoPiselli/leagueoflegends-api-frontend",
       repoBack: "https://github.com/MatteoPiselli/leagueoflegends-api-backend",
+      site: "https://leagueoflegends-api-frontend.vercel.app/",
       demo: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798308455/summonerfinder-demo_lkkrt9.mp4",
     },
     summary:
@@ -118,7 +119,6 @@ export const projects: Project[] = [
     domain: "matteopiselli.dev",
     links: {
       repo: "https://github.com/MatteoPiselli/portfolio",
-      site: "https://matteopiselli.dev",
     },
     summary: "Le site que vous consultez, en Next.js avec l'App Router.",
     highlights: [

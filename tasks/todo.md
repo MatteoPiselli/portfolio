@@ -428,3 +428,18 @@ L'app a été réécrite et son accès est privé (connexion Discord). Le lien �
 - La première requête vers une vidéo Cloudinary en `f_auto,q_auto` peut annoncer une durée fausse (2,6 s ici), le temps que la version compressée soit prête. À la requête suivante, la durée est bonne (57,5 s)
 - /simplify : deux commentaires mis à jour (`demo` dans les types, `scrim` dans `globals.css`)
 - /security-review : aucune vulnérabilité, PNG sans métadonnées
+
+# Liens de SummonerFinder.gg et du Portfolio (26/12/2026)
+
+- [x] SummonerFinder.gg : liens « Site » et « Démo », sur la carte et dans la modale
+- [x] Portfolio : lien « Site » retiré, le visiteur est déjà dessus
+- [x] `getMainLinks` renvoie le site et la démo, à la place de `getMainLink` qui n'en gardait qu'un
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié sur ordinateur et sur mobile
+
+## Bilan
+
+- Le site de SummonerFinder.gg mène à une page de connexion (accès sur invitation). Matteo garde quand même les deux liens
+- Sur mobile, le bouton « Démo » de la modale SummonerFinder.gg passe à la ligne
+- /simplify : recherche de carte mise en commun dans les tests. Ignoré : liens décrits dans un tableau, peu utile pour cinq liens
+- /security-review : aucune vulnérabilité

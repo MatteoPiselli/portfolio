@@ -11,16 +11,27 @@ interface ProjectLinkItem {
   icon: IconType;
 }
 
-/** Lien mis en avant sur la carte : le site en ligne, sinon la vidéo de démo. */
-export function getMainLink({ links }: Project): ProjectLinkItem | undefined {
-  if (links.site) return { href: links.site, label: "Site", title: "Voir le site", icon: FiGlobe };
-  if (links.demo) return { href: links.demo, label: "Démo", title: "Voir la vidéo de démo", icon: FiPlayCircle };
+function keepDefined(items: (ProjectLinkItem | "" | undefined)[]): ProjectLinkItem[] {
+  return items.filter((item): item is ProjectLinkItem => Boolean(item));
 }
 
-/** Liens d'un projet, dans l'ordre d'affichage : front, back, code, puis site ou démo. */
+/** Liens mis en avant sur la carte : le site en ligne et la vidéo de démo. */
+export function getMainLinks({ links }: Project): ProjectLinkItem[] {
+  return keepDefined([
+    links.site && { href: links.site, label: "Site", title: "Voir le site", icon: FiGlobe },
+    links.demo && {
+      href: links.demo,
+      label: "Démo",
+      title: "Voir la vidéo de démo",
+      icon: FiPlayCircle,
+    },
+  ]);
+}
+
+/** Liens d'un projet, dans l'ordre d'affichage : front, back, code, site, démo. */
 export function getProjectLinks(project: Project): ProjectLinkItem[] {
   const { links } = project;
-  const items: (ProjectLinkItem | "" | undefined)[] = [
+  return keepDefined([
     links.repoFront && {
       href: links.repoFront,
       label: "Front",
@@ -39,7 +50,6 @@ export function getProjectLinks(project: Project): ProjectLinkItem[] {
       title: "Voir le code sur GitHub",
       icon: FiGithub,
     },
-    getMainLink(project),
-  ];
-  return items.filter((item): item is ProjectLinkItem => Boolean(item));
+    ...getMainLinks(project),
+  ]);
 }
