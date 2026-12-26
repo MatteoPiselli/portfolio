@@ -3,7 +3,7 @@
 import { useCallback, useState } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { projects } from "@/data/projects";
-import { getMainLink, getProjectLinks } from "@/lib/projects";
+import { getMainLinks, getProjectLinks } from "@/lib/projects";
 import DashList from "@/components/ui/DashList";
 import ExternalLink from "@/components/ui/ExternalLink";
 import Modal from "@/components/ui/Modal";
@@ -27,7 +27,6 @@ function ProjectPreview({ project, sizes }: { project: Project; sizes: string })
 }
 
 function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
-  const mainLink = getMainLink(project);
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
       {/* La capture est présentée comme une fenêtre de navigateur */}
@@ -63,16 +62,19 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           >
             En savoir plus
           </button>
-          {mainLink && (
-            <ExternalLink
-              href={mainLink.href}
-              aria-label={`${mainLink.title} : ${project.title}`}
-              className="-mr-2 flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors hover:bg-raised hover:text-main"
-            >
-              {mainLink.label}
-              <FiArrowUpRight aria-hidden size={16} />
-            </ExternalLink>
-          )}
+          <div className="-mr-2 flex">
+            {getMainLinks(project).map(({ href, label, title }) => (
+              <ExternalLink
+                key={href}
+                href={href}
+                aria-label={`${title} : ${project.title}`}
+                className="flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors hover:bg-raised hover:text-main"
+              >
+                {label}
+                <FiArrowUpRight aria-hidden size={16} />
+              </ExternalLink>
+            ))}
+          </div>
         </div>
       </div>
     </article>

@@ -43,3 +43,7 @@
 ## Visuels de projets
 - J'ai posé le logo de Kollek sur un fond blanc neutre : Matteo l'a refusé, le fond ne correspondait pas au thème de l'app.
   Règle : l'aperçu d'un projet reprend le design system du projet (couleurs de fond, encre, règles du mode sombre), lu dans ses tokens. Pour Kollek, Matteo préfère la version claire de l'app dans les deux thèmes du portfolio : demander avant de faire une variante sombre.
+
+## Liens des projets
+- En ajoutant la démo de SummonerFinder.gg, le lien du site a été retiré parce qu'il mène à une page de connexion. Matteo voulait garder les deux.
+  Règle : ajouter un lien ne retire pas l'existant. Si un lien semble inutile, le signaler à Matteo et attendre sa réponse.

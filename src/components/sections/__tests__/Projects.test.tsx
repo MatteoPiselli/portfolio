@@ -3,12 +3,24 @@ import userEvent from "@testing-library/user-event";
 import Projects from "@/components/sections/Projects";
 import { projects } from "@/data/projects";
 
+const getCard = (title: string) =>
+  within(screen.getByRole("heading", { name: title, level: 3 }).closest("article")!);
+
 describe("Projects", () => {
   it("affiche une carte par projet", () => {
     render(<Projects />);
     for (const project of projects) {
       expect(screen.getByRole("heading", { name: project.title, level: 3 })).toBeInTheDocument();
     }
+  });
+
+  it("affiche le site et la démo de SummonerFinder, et aucun lien vers le site sur le Portfolio", () => {
+    render(<Projects />);
+    const cardLinks = (title: string) =>
+      getCard(title).queryAllByRole("link").map((link) => link.textContent);
+
+    expect(cardLinks("SummonerFinder.gg")).toEqual(["Site", "Démo"]);
+    expect(cardLinks("Portfolio")).toEqual([]);
   });
 
   it("ouvre la modale du projet et la ferme avec le bouton", async () => {
@@ -41,10 +53,8 @@ describe("Projects", () => {
   it("affiche l'équipe seulement pour les projets concernés", async () => {
     const user = userEvent.setup();
     render(<Projects />);
-    const openProject = (title: string) => {
-      const card = screen.getByRole("heading", { name: title, level: 3 }).closest("article")!;
-      return user.click(within(card).getByRole("button", { name: /en savoir plus/i }));
-    };
+    const openProject = (title: string) =>
+      user.click(getCard(title).getByRole("button", { name: /en savoir plus/i }));
 
     await openProject("SummonerFinder.gg"); // projet personnel
     expect(screen.queryByText(/^Développeurs/)).not.toBeInTheDocument();
