@@ -2,29 +2,32 @@ import Image from "next/image";
 import { heroStack } from "@/data/site";
 import NavBar from "@/components/layout/NavBar";
 import TagList from "@/components/ui/TagList";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
-export default function Hero() {
+export default function Hero({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).hero;
+
   return (
     <header className="flex min-h-svh flex-col">
-      <NavBar />
+      <NavBar locale={locale} />
 
       <div className="shell flex flex-1 items-center py-16 lg:py-24">
         <div className="grid w-full items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <div className="animate-fade-in">
-            <p className="font-mono text-[13px] text-secondary">Développeur full stack · web et mobile</p>
+            <p className="font-mono text-[13px] text-secondary">{t.eyebrow}</p>
             <h1 className="mt-4 text-4xl leading-[1.08] font-medium tracking-[-0.02em] text-balance sm:text-5xl">
-              Des applications web et mobiles, de la base de données à l&apos;interface
+              {t.title}
             </h1>
             <p className="mt-6 max-w-xl text-lg/relaxed text-secondary">
-              Je développe avec MongoDB, Express, React et Node.js. Pour le mobile, j&apos;utilise
-              React Native et Expo.
+              {t.intro}
             </p>
             <div className="mt-10 flex flex-wrap gap-3">
               <a href="#contact" className="btn-primary">
-                Me contacter
+                {t.contact}
               </a>
               <a href="#projects" className="btn-secondary">
-                Voir les projets
+                {t.projects}
               </a>
             </div>
           </div>
@@ -35,7 +38,7 @@ export default function Hero() {
             <div className="relative aspect-4/5 overflow-hidden rounded-[20px] border border-line bg-raised">
               <Image
                 src="/portrait.webp"
-                alt="Portrait de Matteo Piselli devant ses écrans de code"
+                alt={t.portraitAlt}
                 fill
                 // Photo carrée dans un cadre 4:5 : recadrée, elle est rendue à la hauteur du cadre (1,25 × sa largeur)
                 sizes="(min-width: 432px) 480px, calc((100vw - 48px) * 1.25)"
@@ -45,7 +48,7 @@ export default function Hero() {
               />
             </div>
             <figcaption className="mt-4">
-              <TagList items={heroStack} label="Stack principale" />
+              <TagList items={heroStack} label={t.mainStack} />
             </figcaption>
           </figure>
         </div>

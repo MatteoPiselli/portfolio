@@ -459,3 +459,23 @@ L'app a été réécrite et son accès est privé (connexion Discord). Le lien �
 - Mongoose écarté : dans ces projets, il accompagne toujours MongoDB
 - Supertest n'a pas de logo dans react-icons, il prend une icône d'éprouvette
 - /simplify : rien à corriger. /security-review : aucune vulnérabilité
+
+# Version anglaise du portfolio (26/12/2026)
+
+Le GitHub est en anglais, le site n'était qu'en français. Décision de Matteo : `/` reste en français, l'anglais est sur `/en`.
+
+- [x] Un layout racine par langue (`src/app/(fr)`, `src/app/(en)`), pages statiques, `hreflang` et canonical
+- [x] Textes d'interface dans `src/i18n/dictionaries`, champs `{ fr, en }` dans `src/data`
+- [x] Lien FR / EN dans la barre de navigation et le menu mobile
+- [x] Vignettes anglaises d'Unimap+ et de SummonerFinder.gg, captures anglaises du Portfolio
+- [x] Vidéos de démo en anglais, rendues avec `npm run render:en` dans chaque dossier `demo-video/remotion`
+- [x] Lint, typecheck, tests, build, rendu vérifié à 375, 768, 1024 et 1440 px
+- [x] Trois vidéos anglaises sur Cloudinary (envoyées par Matteo), adresses dans `demo.en` de `src/data/projects.ts`
+
+## Bilan
+
+- La page française a les mêmes textes que le site en ligne, avec le lien EN en plus
+- Kollek et SummonerFinder.gg n'existent qu'en français : leurs vidéos anglaises gardent les écrans d'origine et le disent à la fin. Les écrans d'Unimap+ sont redessinés, ils sont traduits
+- La page 404 est celle de Next.js. Elle suit le thème du système, faute de layout racine commun
+- /simplify : lien simple au lieu de `next/link` pour changer de langue (12 Ko préchargés pour rien), `RootDocument` rangé dans `src/app`
+- /security-review : aucune vulnérabilité

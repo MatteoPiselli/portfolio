@@ -2,8 +2,11 @@
 
 import { FiMoon, FiSun } from "react-icons/fi";
 import { useTheme } from "@/hooks/useTheme";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ locale }: { locale: Locale }) {
+  const t = getDictionary(locale).theme;
   const { theme, toggleTheme } = useTheme();
   const isDark = theme === "dark";
   const Icon = isDark ? FiMoon : FiSun;
@@ -14,8 +17,8 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       role="switch"
       aria-checked={isDark}
-      aria-label="Activer le mode sombre"
-      title={isDark ? "Passer en thème clair" : "Passer en thème sombre"}
+      aria-label={t.label}
+      title={isDark ? t.toLight : t.toDark}
       className="icon-button"
     >
       <Icon aria-hidden size={18} strokeWidth={1.75} />

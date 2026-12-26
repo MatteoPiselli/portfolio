@@ -18,8 +18,8 @@ import type { SkillCategory } from "@/types";
 // Trois couches, de l'interface jusqu'au déploiement
 export const skillCategories: SkillCategory[] = [
   {
-    name: "Interface",
-    description: "Applications web et mobiles",
+    name: { fr: "Interface", en: "Interface" },
+    description: { fr: "Applications web et mobiles", en: "Web and mobile apps" },
     skills: [
       { name: "React", icon: FaReact },
       { name: "Next.js", icon: SiNextdotjs },
@@ -30,8 +30,8 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: "Serveur et données",
-    description: "API REST et base NoSQL",
+    name: { fr: "Serveur et données", en: "Server and data" },
+    description: { fr: "API REST et base NoSQL", en: "REST API and NoSQL database" },
     skills: [
       { name: "Node.js", icon: FaNodeJs },
       { name: "Express.js", icon: SiExpress },
@@ -40,8 +40,8 @@ export const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    name: "Tests et outils",
-    description: "De la maquette au déploiement",
+    name: { fr: "Tests et outils", en: "Testing and tools" },
+    description: { fr: "De la maquette au déploiement", en: "From mockup to deployment" },
     skills: [
       { name: "Jest", icon: SiJest },
       // Supertest n'a pas de logo dans react-icons : icône générique de test
