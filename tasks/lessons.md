@@ -51,3 +51,9 @@
 ## Liens des projets
 - En ajoutant la démo de SummonerFinder.gg, le lien du site a été retiré parce qu'il mène à une page de connexion. Matteo voulait garder les deux.
   Règle : ajouter un lien ne retire pas l'existant. Si un lien semble inutile, le signaler à Matteo et attendre sa réponse.
+
+## Profil GitHub
+- J'ai proposé le README du profil en français pour l'accorder au portfolio. Matteo a rappelé que la communauté GitHub lit surtout l'anglais.
+  Règle : la langue d'un texte public suit ses lecteurs. Le README du profil GitHub s'écrit en anglais ; les réponses à Matteo et les PR restent en français.
+- Matteo a demandé un emoji devant chaque titre de section et de projet de ce README.
+  Règle : exception à « pas d'emoji », limitée aux titres du README du profil.
