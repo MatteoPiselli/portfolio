@@ -470,12 +470,12 @@ Le GitHub est en anglais, le site n'était qu'en français. Décision de Matteo 
 - [x] Vignettes anglaises d'Unimap+ et de SummonerFinder.gg, captures anglaises du Portfolio
 - [x] Vidéos de démo en anglais, rendues avec `npm run render:en` dans chaque dossier `demo-video/remotion`
 - [x] Lint, typecheck, tests, build, rendu vérifié à 375, 768, 1024 et 1440 px
-- [ ] Mettre les trois vidéos anglaises sur Cloudinary et ajouter leurs adresses dans `demo.en` de `src/data/projects.ts` (sans elles, la page anglaise mène aux vidéos françaises)
+- [x] Trois vidéos anglaises sur Cloudinary (envoyées par Matteo), adresses dans `demo.en` de `src/data/projects.ts`
 
 ## Bilan
 
 - La page française a les mêmes textes que le site en ligne, avec le lien EN en plus
 - Kollek et SummonerFinder.gg n'existent qu'en français : leurs vidéos anglaises gardent les écrans d'origine et le disent à la fin. Les écrans d'Unimap+ sont redessinés, ils sont traduits
 - La page 404 est celle de Next.js. Elle suit le thème du système, faute de layout racine commun
-- /simplify : lien simple au lieu de `next/link` pour changer de langue (12 Ko préchargés pour rien), `RootDocument` rangé dans `src/app`, `demo.en` facultatif avec repli sur la vidéo française
+- /simplify : lien simple au lieu de `next/link` pour changer de langue (12 Ko préchargés pour rien), `RootDocument` rangé dans `src/app`
 - /security-review : aucune vulnérabilité

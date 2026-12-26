@@ -22,7 +22,7 @@ export function getMainLinks({ links }: Project, locale: Locale): ProjectLinkIte
   const { site, demo } = getDictionary(locale).projects.links;
   return keepDefined([
     links.site && { href: links.site, ...site, icon: FiGlobe },
-    links.demo && { href: links.demo[locale] ?? links.demo.fr, ...demo, icon: FiPlayCircle },
+    links.demo && { href: links.demo[locale], ...demo, icon: FiPlayCircle },
   ]);
 }
 

@@ -9,6 +9,7 @@ export const projects: Project[] = [
     links: {
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797865655/kollek-demo_kpjzio.mp4",
+        en: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798318194/kollek-demo-en_desbf4.mp4",
       },
     },
     summary: {
@@ -55,6 +56,7 @@ export const projects: Project[] = [
       site: "https://leagueoflegends-api-frontend.vercel.app/",
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798308455/summonerfinder-demo_lkkrt9.mp4",
+        en: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798318272/summonerfinder-demo-en_scwb0g.mp4",
       },
     },
     summary: {
@@ -101,6 +103,7 @@ export const projects: Project[] = [
       repoBack: "https://github.com/Myl-W/Unimap-backend",
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797872917/unimap-demo_c7fn3c.mp4",
+        en: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798318236/unimap-demo-en_aecy07.mp4",
       },
     },
     summary: {

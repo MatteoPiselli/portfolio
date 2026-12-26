@@ -37,7 +37,7 @@ export interface ProjectLinks {
   repoBack?: string;
   site?: string;
   /** Vidéo de démo, affichée en plus du site quand le projet a les deux. */
-  demo?: { fr: string; /** Sans vidéo anglaise, la page anglaise mène à la française. */ en?: string };
+  demo?: Localized;
 }
 
 export interface TeamMember {

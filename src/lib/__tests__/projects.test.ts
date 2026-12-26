@@ -48,8 +48,6 @@ describe("getMainLinks", () => {
   it("renvoie le libellé et la vidéo de la langue demandée", () => {
     const project = { ...baseProject, links: { demo: { fr: "https://d", en: "https://d-en" } } };
     expect(getMainLinks(project, "en")).toMatchObject([{ label: "Demo", href: "https://d-en" }]);
-    const frenchOnly = { ...baseProject, links: { demo: { fr: "https://d" } } };
-    expect(getMainLinks(frenchOnly, "en")).toMatchObject([{ label: "Demo", href: "https://d" }]);
   });
 });
 
