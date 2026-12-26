@@ -443,3 +443,19 @@ L'app a été réécrite et son accès est privé (connexion Discord). Le lien �
 - Sur mobile, le bouton « Démo » de la modale SummonerFinder.gg passe à la ligne
 - /simplify : recherche de carte mise en commun dans les tests. Ignoré : liens décrits dans un tableau, peu utile pour cinq liens
 - /security-review : aucune vulnérabilité
+
+# Refonte de la section stack technique (26/12/2026)
+
+- [x] Contenu validé avec Matteo en trois tours de questions
+- [x] Trois colonnes : Interface, Serveur et données, Tests et outils
+- [x] Ajout de Zod, Jest, Supertest, GitHub Actions et Claude Code. Retrait de Copilot et Expo Go
+- [x] Logo et nom seulement : les projets affichés sous chaque techno ont été essayés, puis retirés à la demande de Matteo
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié dans les deux thèmes, sur ordinateur et mobile
+
+## Bilan
+
+- Seul `src/data/skills.ts` change : le composant et ses tests lisent les données
+- Mongoose écarté : dans ces projets, il accompagne toujours MongoDB
+- Supertest n'a pas de logo dans react-icons, il prend une icône d'éprouvette
+- /simplify : rien à corriger. /security-review : aucune vulnérabilité

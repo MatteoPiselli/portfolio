@@ -26,6 +26,10 @@
 - J'ai réglé `sizes` du portrait sur la largeur de son cadre (384 px). La photo est carrée dans un cadre 4:5 avec `object-cover` : elle est rendue à la hauteur du cadre (478 px). Next servait une image de 384 px agrandie, donc floue.
   Règle : avec `object-cover` et un ratio d'image différent du cadre, `sizes` doit décrire la taille de l'image rendue, pas celle du cadre. Vérifier dans le navigateur que la largeur de `currentSrc` est au moins égale à la plus grande dimension affichée × `devicePixelRatio`.
 
+## Section stack technique
+- J'avais recommandé d'afficher les projets sous chaque techno. Matteo l'a accepté sur description, puis l'a fait retirer après avoir vu le rendu.
+  Règle : dans cette section, le logo et le nom suffisent. Pour un choix visuel, montrer un rendu avant de développer les données et les tests.
+
 ## Vérification visuelle
 - Après une modification à chaud, une mesure de mise en page (`scrollWidth`…) peut être périmée.
   Règle : recharger la page avant de conclure, et échantillonner plusieurs fois s'il y a des animations (un élément qui tourne change de boîte englobante).
