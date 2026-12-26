@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { site } from "@/data/site";
+import type { Locale } from "@/i18n/config";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import "./globals.css";
 
@@ -17,18 +16,16 @@ const geistMono = Geist_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: site.title,
-  description: site.description,
-  robots: { index: true, follow: true },
-  alternates: { canonical: "/" },
-};
+interface RootDocumentProps {
+  locale: Locale;
+  children: ReactNode;
+}
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+/** Document HTML commun aux layouts racine de chaque langue. */
+export default function RootDocument({ locale, children }: RootDocumentProps) {
   return (
     <html
-      lang="fr"
+      lang={locale}
       data-theme={DEFAULT_THEME}
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable}`}

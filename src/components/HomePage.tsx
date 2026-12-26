@@ -5,19 +5,20 @@ import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
 import ScrollToTop from "@/components/ui/ScrollToTop";
+import type { Locale } from "@/i18n/config";
 
-export default function HomePage() {
+export default function HomePage({ locale }: { locale: Locale }) {
   return (
     <>
-      <Hero />
+      <Hero locale={locale} />
       <main>
-        <Skills />
-        <Projects />
-        <Experiences />
-        <Contact />
+        <Skills locale={locale} />
+        <Projects locale={locale} />
+        <Experiences locale={locale} />
+        <Contact locale={locale} />
       </main>
-      <ScrollToTop />
-      <Footer />
+      <ScrollToTop locale={locale} />
+      <Footer locale={locale} />
     </>
   );
 }

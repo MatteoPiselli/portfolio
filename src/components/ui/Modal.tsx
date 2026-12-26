@@ -6,11 +6,13 @@ import { useLockBodyScroll } from "@/hooks/useLockBodyScroll";
 
 interface ModalProps {
   title: string;
+  /** Nom du bouton de fermeture pour les lecteurs d'écran. */
+  closeLabel: string;
   onClose: () => void;
   children: ReactNode;
 }
 
-export default function Modal({ title, onClose, children }: ModalProps) {
+export default function Modal({ title, closeLabel, onClose, children }: ModalProps) {
   const titleId = useId();
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -44,7 +46,7 @@ export default function Modal({ title, onClose, children }: ModalProps) {
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Fermer"
+            aria-label={closeLabel}
             className="icon-button -mr-2"
           >
             <FiX aria-hidden size={18} />

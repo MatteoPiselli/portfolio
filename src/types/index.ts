@@ -1,4 +1,5 @@
 import type { IconType } from "react-icons";
+import type { Localized } from "@/i18n/config";
 
 export type Theme = "light" | "dark";
 
@@ -7,7 +8,7 @@ export type ThemedImageSource = string | Record<Theme, string>;
 
 export interface NavLink {
   href: `#${string}`;
-  label: string;
+  label: Localized;
 }
 
 export interface SocialLink {
@@ -24,9 +25,9 @@ export interface Skill {
 }
 
 export interface SkillCategory {
-  name: string;
+  name: Localized;
   /** Courte phrase de contexte affichée sous le titre. */
-  description: string;
+  description: Localized;
   skills: Skill[];
 }
 
@@ -36,7 +37,7 @@ export interface ProjectLinks {
   repoBack?: string;
   site?: string;
   /** Vidéo de démo, affichée en plus du site quand le projet a les deux. */
-  demo?: string;
+  demo?: { fr: string; /** Sans vidéo anglaise, la page anglaise mène à la française. */ en?: string };
 }
 
 export interface TeamMember {
@@ -47,13 +48,13 @@ export interface TeamMember {
 export interface Project {
   slug: string;
   title: string;
-  image: ThemedImageSource;
+  image: Localized<ThemedImageSource>;
   /** Adresse affichée dans la barre de la fenêtre de l'aperçu. Sans adresse, on affiche « Application mobile ». */
   domain?: string;
   /** Phrase d'introduction affichée en tête de la modale. */
-  summary: string;
+  summary: Localized;
   /** Points clés, affichés en liste sous l'introduction. */
-  highlights: string[];
+  highlights: Localized<string[]>;
   stack: string[];
   links: ProjectLinks;
   team?: TeamMember[];
@@ -61,17 +62,17 @@ export interface Project {
 }
 
 export interface Experience {
-  title: string;
+  title: Localized;
   company: string;
   logo: string;
   preview: string;
-  period: string;
-  tasks: string[];
+  period: Localized;
+  tasks: Localized<string[]>;
   stack: string[];
   url: string;
 }
 
 export interface ExperienceCategory {
-  name: string;
+  name: Localized;
   experiences: Experience[];
 }

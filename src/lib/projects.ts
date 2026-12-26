@@ -1,5 +1,7 @@
 import { FiGithub, FiGlobe, FiPlayCircle } from "react-icons/fi";
 import type { IconType } from "react-icons";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import type { Project } from "@/types";
 
 interface ProjectLinkItem {
@@ -16,40 +18,22 @@ function keepDefined(items: (ProjectLinkItem | "" | undefined)[]): ProjectLinkIt
 }
 
 /** Liens mis en avant sur la carte : le site en ligne et la vidéo de démo. */
-export function getMainLinks({ links }: Project): ProjectLinkItem[] {
+export function getMainLinks({ links }: Project, locale: Locale): ProjectLinkItem[] {
+  const { site, demo } = getDictionary(locale).projects.links;
   return keepDefined([
-    links.site && { href: links.site, label: "Site", title: "Voir le site", icon: FiGlobe },
-    links.demo && {
-      href: links.demo,
-      label: "Démo",
-      title: "Voir la vidéo de démo",
-      icon: FiPlayCircle,
-    },
+    links.site && { href: links.site, ...site, icon: FiGlobe },
+    links.demo && { href: links.demo[locale] ?? links.demo.fr, ...demo, icon: FiPlayCircle },
   ]);
 }
 
 /** Liens d'un projet, dans l'ordre d'affichage : front, back, code, site, démo. */
-export function getProjectLinks(project: Project): ProjectLinkItem[] {
+export function getProjectLinks(project: Project, locale: Locale): ProjectLinkItem[] {
   const { links } = project;
+  const { repoFront, repoBack, repo } = getDictionary(locale).projects.links;
   return keepDefined([
-    links.repoFront && {
-      href: links.repoFront,
-      label: "Front",
-      title: "Voir le code Frontend sur GitHub",
-      icon: FiGithub,
-    },
-    links.repoBack && {
-      href: links.repoBack,
-      label: "Back",
-      title: "Voir le code Backend sur GitHub",
-      icon: FiGithub,
-    },
-    links.repo && {
-      href: links.repo,
-      label: "Code",
-      title: "Voir le code sur GitHub",
-      icon: FiGithub,
-    },
-    ...getMainLinks(project),
+    links.repoFront && { href: links.repoFront, ...repoFront, icon: FiGithub },
+    links.repoBack && { href: links.repoBack, ...repoBack, icon: FiGithub },
+    links.repo && { href: links.repo, ...repo, icon: FiGithub },
+    ...getMainLinks(project, locale),
   ]);
 }

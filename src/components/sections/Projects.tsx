@@ -10,14 +10,21 @@ import Modal from "@/components/ui/Modal";
 import Section from "@/components/ui/Section";
 import TagList from "@/components/ui/TagList";
 import ThemedImage from "@/components/ui/ThemedImage";
+import type { Locale } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import type { Project } from "@/types";
 
+interface ProjectProps {
+  project: Project;
+  locale: Locale;
+}
+
 /** Capture du projet, au même cadrage 2:1 dans la carte et dans la modale. */
-function ProjectPreview({ project, sizes }: { project: Project; sizes: string }) {
+function ProjectPreview({ project, locale, sizes }: ProjectProps & { sizes: string }) {
   return (
     <ThemedImage
-      src={project.image}
-      alt={`Aperçu de ${project.title}`}
+      src={project.image[locale]}
+      alt={getDictionary(locale).projects.previewAlt(project.title)}
       width={700}
       height={350}
       sizes={sizes}
@@ -26,7 +33,10 @@ function ProjectPreview({ project, sizes }: { project: Project; sizes: string })
   );
 }
 
-function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void }) {
+function ProjectCard({ project, locale, onOpen }: ProjectProps & { onOpen: () => void }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.projects;
+
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
       {/* La capture est présentée comme une fenêtre de navigateur */}
@@ -37,11 +47,12 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           ))}
         </span>
         <span className="truncate font-mono text-xs text-secondary">
-          {project.domain ?? "Application mobile"}
+          {project.domain ?? t.mobileApp}
         </span>
       </div>
       <ProjectPreview
         project={project}
+        locale={locale}
         sizes="(min-width: 1024px) 476px, (min-width: 768px) 50vw, 100vw"
       />
 
@@ -51,7 +62,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
           <span className="font-mono text-xs text-secondary tabular-nums">{project.year}</span>
         </div>
         <div className="mt-3">
-          <TagList items={project.stack} label="Stack technique" />
+          <TagList items={project.stack} label={dictionary.techStack} />
         </div>
         {/* Les liens vers le code, parfois en double (front et back), restent dans la modale */}
         <div className="mt-auto flex items-center justify-between pt-6">
@@ -60,14 +71,14 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             onClick={onOpen}
             className="-ml-3 h-9 rounded-lg px-3 text-sm transition-colors hover:bg-raised"
           >
-            En savoir plus
+            {t.more}
           </button>
           <div className="-mr-2 flex">
-            {getMainLinks(project).map(({ href, label, title }) => (
+            {getMainLinks(project, locale).map(({ href, label, title }) => (
               <ExternalLink
                 key={href}
                 href={href}
-                aria-label={`${title} : ${project.title}`}
+                aria-label={t.linkLabel(title, project.title)}
                 className="flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors hover:bg-raised hover:text-main"
               >
                 {label}
@@ -81,19 +92,22 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
   );
 }
 
-function ProjectDetails({ project }: { project: Project }) {
+function ProjectDetails({ project, locale }: ProjectProps) {
+  const dictionary = getDictionary(locale);
+  const highlights = project.highlights[locale];
+
   return (
     <>
       <div className="overflow-hidden rounded-lg border border-line leading-0">
-        <ProjectPreview project={project} sizes="(min-width: 768px) 512px, 100vw" />
+        <ProjectPreview project={project} locale={locale} sizes="(min-width: 768px) 512px, 100vw" />
       </div>
 
       <div className="mt-6 max-h-[35vh] overflow-y-auto pr-2 text-[15px]/relaxed scrollbar-subtle md:max-h-[40vh]">
-        <p>{project.summary}</p>
-        {project.highlights.length > 0 && <DashList items={project.highlights} className="mt-4" />}
+        <p>{project.summary[locale]}</p>
+        {highlights.length > 0 && <DashList items={highlights} className="mt-4" />}
         {project.team && (
           <p className="mt-4 text-sm text-secondary">
-            Développeurs
+            {dictionary.projects.developers}
             {" · "}
             {project.team.map(({ name, linkedin }, index) => (
               <span key={name}>
@@ -108,11 +122,11 @@ function ProjectDetails({ project }: { project: Project }) {
       </div>
 
       <div className="mt-6">
-        <TagList items={project.stack} label="Stack technique" />
+        <TagList items={project.stack} label={dictionary.techStack} />
       </div>
 
       <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-        {getProjectLinks(project).map(({ href, label, title, icon: Icon }) => (
+        {getProjectLinks(project, locale).map(({ href, label, title, icon: Icon }) => (
           <ExternalLink
             key={href}
             href={href}
@@ -128,29 +142,32 @@ function ProjectDetails({ project }: { project: Project }) {
   );
 }
 
-export default function Projects() {
+export default function Projects({ locale }: { locale: Locale }) {
+  const dictionary = getDictionary(locale);
+  const t = dictionary.projects;
   const [selected, setSelected] = useState<Project | null>(null);
   const closeModal = useCallback(() => setSelected(null), []);
 
   return (
     <Section
       id="projects"
-      title="Projets"
-      subtitle="Deux applications web et deux applications mobiles"
+      title={t.title}
+      subtitle={t.subtitle}
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((project) => (
           <ProjectCard
             key={project.slug}
             project={project}
+            locale={locale}
             onOpen={() => setSelected(project)}
           />
         ))}
       </div>
 
       {selected && (
-        <Modal title={selected.title} onClose={closeModal}>
-          <ProjectDetails project={selected} />
+        <Modal title={selected.title} closeLabel={dictionary.close} onClose={closeModal}>
+          <ProjectDetails project={selected} locale={locale} />
         </Modal>
       )}
     </Section>
