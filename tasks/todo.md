@@ -497,3 +497,12 @@ Matteo a choisi la maquette « La vitrine » : un grand visuel, quatre vignettes
 - Les textes des quatre projets sont dans le HTML de la page. Avant, les points clés n'apparaissaient qu'à l'ouverture de la modale
 - À partir de 768 px, la section garde la même hauteur d'un projet à l'autre
 - `md:row-span-2` écrase `row-start-1` (Tailwind écrit `grid-row` en entier) : il faut répéter `md:row-start-1`. Les tests ne voient pas ce défaut, seul le navigateur le montre
+
+# Phrase sur le visuel de Kollek (27/12/2026)
+
+- [x] « Ta collection de mangas, tome par tome » sous le logo, et « Your manga collection, volume by volume » sur la page anglaise
+- [x] Lint, tests, build, rendu vérifié dans la vitrine
+
+## Bilan
+
+- Phrase composée en Outfit SemiBold, noir sur crème `#FFF8E1`, comme dans l'app. Taille et position proches des visuels de SummonerFinder.gg et d'Unimap+
