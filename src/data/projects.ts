@@ -51,8 +51,6 @@ export const projects: Project[] = [
     logo: "/projets/logos/summoner-finder.webp",
     image: { fr: "/projets/summoner-finder.png", en: "/projets/summoner-finder-en.png" },
     links: {
-      repoFront: "https://github.com/MatteoPiselli/leagueoflegends-api-frontend",
-      repoBack: "https://github.com/MatteoPiselli/leagueoflegends-api-backend",
       site: "https://leagueoflegends-api-frontend.vercel.app/",
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798308455/summonerfinder-demo_lkkrt9.mp4",
@@ -100,8 +98,6 @@ export const projects: Project[] = [
     logo: "/projets/logos/unimap.webp",
     image: { fr: "/projets/unimap.png", en: "/projets/unimap-en.png" },
     links: {
-      repoFront: "https://github.com/Myl-W/Unimap-frontend",
-      repoBack: "https://github.com/Myl-W/Unimap-backend",
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797872917/unimap-demo_c7fn3c.mp4",
         en: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1798318236/unimap-demo-en_aecy07.mp4",
@@ -160,9 +156,7 @@ export const projects: Project[] = [
       fr: { light: "/projets/portfolio-black.png", dark: "/projets/portfolio-white.png" },
       en: { light: "/projets/portfolio-black-en.png", dark: "/projets/portfolio-white-en.png" },
     },
-    links: {
-      repo: "https://github.com/MatteoPiselli/portfolio",
-    },
+    links: {},
     summary: {
       fr: "Le site que vous consultez, en Next.js avec l'App Router.",
       en: "The site you are viewing, built in Next.js with the App Router.",

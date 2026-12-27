@@ -37,9 +37,6 @@ export const fr = {
     links: {
       demo: "Voir la démo",
       site: "Voir le site",
-      repoFront: "Code front",
-      repoBack: "Code back",
-      repo: "Voir le code",
     },
   },
   experiences: {

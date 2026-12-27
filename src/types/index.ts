@@ -32,9 +32,6 @@ export interface SkillCategory {
 }
 
 export interface ProjectLinks {
-  repo?: string;
-  repoFront?: string;
-  repoBack?: string;
   site?: string;
   /** Vidéo de démo, affichée en plus du site quand le projet a les deux. */
   demo?: Localized;

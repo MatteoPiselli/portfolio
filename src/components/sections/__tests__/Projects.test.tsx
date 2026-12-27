@@ -7,7 +7,7 @@ const getTab = (name: string) => screen.getByRole("tab", { name });
 /** Le seul panneau visible : les autres sont masqués, y compris aux lecteurs d'écran. */
 const getPanel = () => screen.getByRole("tabpanel");
 const getLinks = () =>
-  within(getPanel()).getAllByRole("link").map((link) => link.textContent);
+  within(getPanel()).queryAllByRole("link").map((link) => link.textContent);
 
 describe("Projects", () => {
   it("affiche une vignette par projet et ouvre le premier", () => {
@@ -70,9 +70,9 @@ describe("Projects", () => {
 
     expect(getLinks()).toEqual(["Voir la démo"]);
     await user.click(getTab("SummonerFinder.gg"));
-    expect(getLinks()).toEqual(["Voir la démo", "Voir le site", "Code front", "Code back"]);
+    expect(getLinks()).toEqual(["Voir la démo", "Voir le site"]);
     await user.click(getTab("Portfolio"));
-    expect(getLinks()).toEqual(["Voir le code"]);
+    expect(getLinks()).toEqual([]);
   });
 
   it("affiche l'équipe seulement pour les projets concernés", async () => {

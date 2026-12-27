@@ -78,7 +78,7 @@ function ProjectDetails({ project, locale }: ProjectProps) {
         <div className="mt-4">
           <TagList items={project.stack} label={dictionary.techStack} />
         </div>
-        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 empty:hidden">
           {getProjectLinks(project, locale).map(({ href, label }, index) => {
             const isMain = index === 0;
             return (

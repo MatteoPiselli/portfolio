@@ -12,7 +12,7 @@ This project highlights my skills, projects and professional experiences through
 
 - **Presentation**: "About me" section with photo and description.
 - **Stack**: Skills sorted by categories (Frontend, Backend, Mobile, Design...).
-- **Projects**: Large preview with four thumbnails to switch projects (mouse, touch or arrow keys), with links to demos, deployed sites and GitHub repositories.
+- **Projects**: Large preview with four thumbnails to switch projects (mouse, touch or arrow keys), with links to demos and deployed sites.
 - **Experiences**: My professional experiences.
 - **Contact**: Form connected to Formspree, with client-side validation.
 - **Two languages**: French on `/`, English on `/en`, both static, with `hreflang` links.
