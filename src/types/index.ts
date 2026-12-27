@@ -48,12 +48,13 @@ export interface TeamMember {
 export interface Project {
   slug: string;
   title: string;
+  /** Logo carré, affiché dans les vignettes sur mobile et tablette. */
+  logo: string;
+  /** Visuel au format 2:1, affiché en grand et dans les vignettes sur ordinateur. */
   image: Localized<ThemedImageSource>;
-  /** Adresse affichée dans la barre de la fenêtre de l'aperçu. Sans adresse, on affiche « Application mobile ». */
-  domain?: string;
-  /** Phrase d'introduction affichée en tête de la modale. */
+  /** Phrase d'introduction affichée sous le titre. */
   summary: Localized;
-  /** Points clés, affichés en liste sous l'introduction. */
+  /** Points clés, affichés en liste. */
   highlights: Localized<string[]>;
   stack: string[];
   links: ProjectLinks;

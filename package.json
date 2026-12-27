@@ -31,7 +31,6 @@
     "eslint-config-next": "^16.5.3",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
-    "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

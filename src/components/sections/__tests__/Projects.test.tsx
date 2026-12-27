@@ -3,80 +3,100 @@ import userEvent from "@testing-library/user-event";
 import Projects from "@/components/sections/Projects";
 import { projects } from "@/data/projects";
 
-const getCard = (title: string) =>
-  within(screen.getByRole("heading", { name: title, level: 3 }).closest("article")!);
+const getTab = (name: string) => screen.getByRole("tab", { name });
+/** Le seul panneau visible : les autres sont masqués, y compris aux lecteurs d'écran. */
+const getPanel = () => screen.getByRole("tabpanel");
+const getLinks = () =>
+  within(getPanel()).getAllByRole("link").map((link) => link.textContent);
 
 describe("Projects", () => {
-  it("affiche une carte par projet", () => {
+  it("affiche une vignette par projet et ouvre le premier", () => {
     render(<Projects locale="fr" />);
-    for (const project of projects) {
-      expect(screen.getByRole("heading", { name: project.title, level: 3 })).toBeInTheDocument();
+
+    expect(screen.getAllByRole("tab")).toHaveLength(projects.length);
+    expect(getTab(projects[0].title)).toHaveAttribute("aria-selected", "true");
+    expect(getPanel()).toHaveAccessibleName(projects[0].title);
+  });
+
+  it("garde les textes de tous les projets dans la page", () => {
+    const { container } = render(<Projects locale="fr" />);
+    for (const { summary, highlights } of projects) {
+      for (const text of [summary.fr, ...highlights.fr]) {
+        expect(container.textContent).toContain(text);
+      }
     }
   });
 
-  it("affiche le site et la démo de SummonerFinder, et aucun lien vers le site sur le Portfolio", () => {
-    render(<Projects locale="fr" />);
-    const cardLinks = (title: string) =>
-      getCard(title).queryAllByRole("link").map((link) => link.textContent);
-
-    expect(cardLinks("SummonerFinder.gg")).toEqual(["Site", "Démo"]);
-    expect(cardLinks("Portfolio")).toEqual([]);
-  });
-
-  it("ouvre la modale du projet et la ferme avec le bouton", async () => {
+  it("change de projet au clic", async () => {
     const user = userEvent.setup();
     render(<Projects locale="fr" />);
 
-    await user.click(screen.getAllByRole("button", { name: /en savoir plus/i })[0]);
+    await user.click(getTab("Unimap+"));
 
-    const dialog = screen.getByRole("dialog", { name: projects[0].title });
-    expect(dialog).toBeInTheDocument();
-    expect(document.body).toHaveClass("overflow-hidden");
-
-    await user.click(screen.getByRole("button", { name: "Fermer" }));
-
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-    expect(document.body).not.toHaveClass("overflow-hidden");
+    expect(getTab("Unimap+")).toHaveAttribute("aria-selected", "true");
+    expect(getTab("Kollek")).toHaveAttribute("aria-selected", "false");
+    expect(getPanel()).toHaveAccessibleName("Unimap+");
   });
 
-  it("ferme la modale avec Échap", async () => {
+  it("se parcourt au clavier, en boucle, avec un seul arrêt de tabulation", async () => {
+    const user = userEvent.setup();
+    render(<Projects locale="fr" />);
+    const first = projects[0].title;
+    const last = projects[projects.length - 1].title;
+
+    await user.tab();
+    expect(getTab(first)).toHaveFocus();
+
+    for (const [key, title] of [
+      ["{ArrowDown}", projects[1].title],
+      ["{ArrowUp}", first],
+      ["{ArrowLeft}", last],
+      ["{ArrowRight}", first],
+      ["{End}", last],
+      ["{Home}", first],
+    ]) {
+      await user.keyboard(key);
+      expect(getTab(title)).toHaveFocus();
+      expect(getPanel()).toHaveAccessibleName(title);
+    }
+
+    await user.tab();
+    expect(within(getPanel()).getAllByRole("link")[0]).toHaveFocus();
+  });
+
+  it("affiche les liens de chaque projet, la démo en premier", async () => {
     const user = userEvent.setup();
     render(<Projects locale="fr" />);
 
-    await user.click(screen.getAllByRole("button", { name: /en savoir plus/i })[1]);
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-
-    await user.keyboard("{Escape}");
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(getLinks()).toEqual(["Voir la démo"]);
+    await user.click(getTab("SummonerFinder.gg"));
+    expect(getLinks()).toEqual(["Voir la démo", "Voir le site", "Code front", "Code back"]);
+    await user.click(getTab("Portfolio"));
+    expect(getLinks()).toEqual(["Voir le code"]);
   });
 
   it("affiche l'équipe seulement pour les projets concernés", async () => {
     const user = userEvent.setup();
     render(<Projects locale="fr" />);
-    const openProject = (title: string) =>
-      user.click(getCard(title).getByRole("button", { name: /en savoir plus/i }));
 
-    await openProject("SummonerFinder.gg"); // projet personnel
-    expect(screen.queryByText(/^Développeurs/)).not.toBeInTheDocument();
-    await user.keyboard("{Escape}");
-
-    await openProject("Unimap+"); // projet d'équipe
-    expect(screen.getByText(/^Développeurs/)).toBeInTheDocument();
+    await user.click(getTab("SummonerFinder.gg")); // projet personnel
+    expect(within(getPanel()).queryByText(/^Développeurs/)).not.toBeInTheDocument();
+    await user.click(getTab("Unimap+")); // projet d'équipe
+    expect(within(getPanel()).getByText(/^Développeurs/)).toBeInTheDocument();
   });
 
-  it("affiche la carte et la modale en anglais", async () => {
+  it("s'affiche en anglais", async () => {
     const user = userEvent.setup();
     render(<Projects locale="en" />);
+    await user.click(getTab("Unimap+"));
 
-    const card = getCard("Unimap+");
-    expect(card.getByText("Mobile app")).toBeInTheDocument();
-    expect(card.getByRole("link", { name: "Watch the demo video: Unimap+" })).toBeInTheDocument();
-    await user.click(card.getByRole("button", { name: "Learn more" }));
-
-    const dialog = within(screen.getByRole("dialog"));
+    const panel = within(getPanel());
     const unimap = projects.find(({ slug }) => slug === "unimap")!;
-    expect(dialog.getByText(unimap.summary.en)).toBeInTheDocument();
-    expect(dialog.getByText(/^Developers/)).toBeInTheDocument();
-    expect(dialog.getByRole("button", { name: "Close" })).toBeInTheDocument();
+    expect(panel.getByText(unimap.summary.en)).toBeInTheDocument();
+    expect(panel.getByText(/^Developers/)).toBeInTheDocument();
+    expect(panel.getByRole("link", { name: "Watch the demo: Unimap+" })).toHaveAttribute(
+      "href",
+      unimap.links.demo!.en,
+    );
   });
 });

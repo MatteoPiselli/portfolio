@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@plugin "tailwind-scrollbar";
 
 /* Le mode sombre suit l'attribut data-theme posé sur <html> */
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
@@ -38,14 +37,12 @@
   --color-accent: #1757b5;
   --color-danger: #b91c1c;
   --color-success: #166534;
-  /* Voile sombre fixe (identique dans les deux thèmes) : fond des modales */
-  --color-scrim: #060a14;
 
   /* Une seule courbe pour tout le mouvement */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
   /* Toutes les transitions Tailwind prennent cette courbe (durée par défaut : 150 ms) */
   --default-transition-timing-function: var(--ease-smooth);
-  /* Ombre des panneaux flottants (menu mobile, modale) */
+  /* Ombre des panneaux flottants (menu mobile) */
   --shadow-overlay: 0 8px 24px rgb(0 0 0 / 0.12);
   --animate-fade-in: fade-in 400ms var(--ease-smooth) both;
 
@@ -91,11 +88,6 @@
   --color-success: #4cc38a;
 }
 
-/* Barre de défilement discrète des zones scrollables */
-@utility scrollbar-subtle {
-  @apply scrollbar-thin scrollbar-track-transparent scrollbar-thumb-field;
-}
-
 /* Étiquette de techno, écrite comme un token de code : la signature du site */
 @utility tag {
   @apply rounded bg-raised px-1.5 py-0.5 font-mono text-xs text-secondary;
@@ -114,7 +106,7 @@
   @apply btn border border-line bg-card text-main hover:bg-raised;
 }
 
-/* Bouton icône carré : réseaux, thème, menu, fermeture */
+/* Bouton icône carré : réseaux, thème, menu */
 @utility icon-button {
   @apply flex size-9 items-center justify-center rounded-lg text-secondary transition-colors hover:bg-raised hover:text-main;
 }

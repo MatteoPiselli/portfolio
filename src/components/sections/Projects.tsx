@@ -1,12 +1,11 @@
 "use client";
 
-import { useCallback, useState } from "react";
+import Image from "next/image";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { FiArrowUpRight } from "react-icons/fi";
 import { projects } from "@/data/projects";
-import { getMainLinks, getProjectLinks } from "@/lib/projects";
-import DashList from "@/components/ui/DashList";
+import { getProjectLinks } from "@/lib/projects";
 import ExternalLink from "@/components/ui/ExternalLink";
-import Modal from "@/components/ui/Modal";
 import Section from "@/components/ui/Section";
 import TagList from "@/components/ui/TagList";
 import ThemedImage from "@/components/ui/ThemedImage";
@@ -19,96 +18,97 @@ interface ProjectProps {
   locale: Locale;
 }
 
-/** Capture du projet, au même cadrage 2:1 dans la carte et dans la modale. */
-function ProjectPreview({ project, locale, sizes }: ProjectProps & { sizes: string }) {
+/** Onglet visé par une touche : les flèches bouclent, Début et Fin vont aux extrémités. */
+function getTargetIndex(key: string, current: number): number | null {
+  const last = projects.length - 1;
+  switch (key) {
+    case "ArrowRight":
+    case "ArrowDown":
+      return current === last ? 0 : current + 1;
+    case "ArrowLeft":
+    case "ArrowUp":
+      return current === 0 ? last : current - 1;
+    case "Home":
+      return 0;
+    case "End":
+      return last;
+    default:
+      return null;
+  }
+}
+
+/** Visuel 2:1 du projet, en grand ou en vignette. */
+function ProjectPreview({ project, locale, alt, sizes }: ProjectProps & { alt: string; sizes: string }) {
   return (
     <ThemedImage
       src={project.image[locale]}
-      alt={getDictionary(locale).projects.previewAlt(project.title)}
-      width={700}
-      height={350}
+      alt={alt}
+      width={1400}
+      height={700}
       sizes={sizes}
-      className="aspect-2/1 w-full bg-raised object-cover object-top"
+      className="size-full object-cover object-top"
     />
   );
 }
 
-function ProjectCard({ project, locale, onOpen }: ProjectProps & { onOpen: () => void }) {
-  const dictionary = getDictionary(locale);
-  const t = dictionary.projects;
-
+/** Vignette : le logo, puis le visuel du projet à partir de `lg`, quand il a la place d'être lisible. */
+function ProjectThumbnail({ project, locale }: ProjectProps) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-line bg-card">
-      {/* La capture est présentée comme une fenêtre de navigateur */}
-      <div className="flex h-9 items-center gap-3 border-b border-line px-4">
-        <span aria-hidden className="flex gap-1.5">
-          {[0, 1, 2].map((dot) => (
-            <span key={dot} className="size-2 rounded-full bg-raised" />
-          ))}
-        </span>
-        <span className="truncate font-mono text-xs text-secondary">
-          {project.domain ?? t.mobileApp}
-        </span>
-      </div>
-      <ProjectPreview
-        project={project}
-        locale={locale}
-        sizes="(min-width: 1024px) 476px, (min-width: 768px) 50vw, 100vw"
-      />
-
-      <div className="flex flex-1 flex-col border-t border-line p-5">
-        <div className="flex items-baseline justify-between gap-4">
-          <h3 className="text-lg font-medium">{project.title}</h3>
-          <span className="font-mono text-xs text-secondary tabular-nums">{project.year}</span>
-        </div>
-        <div className="mt-3">
-          <TagList items={project.stack} label={dictionary.techStack} />
-        </div>
-        {/* Les liens vers le code, parfois en double (front et back), restent dans la modale */}
-        <div className="mt-auto flex items-center justify-between pt-6">
-          <button
-            type="button"
-            onClick={onOpen}
-            className="-ml-3 h-9 rounded-lg px-3 text-sm transition-colors hover:bg-raised"
-          >
-            {t.more}
-          </button>
-          <div className="-mr-2 flex">
-            {getMainLinks(project, locale).map(({ href, label, title }) => (
-              <ExternalLink
-                key={href}
-                href={href}
-                aria-label={t.linkLabel(title, project.title)}
-                className="flex h-9 items-center gap-1 rounded-lg px-2 text-sm text-secondary transition-colors hover:bg-raised hover:text-main"
-              >
-                {label}
-                <FiArrowUpRight aria-hidden size={16} />
-              </ExternalLink>
-            ))}
-          </div>
-        </div>
-      </div>
-    </article>
+    <>
+      <Image src={project.logo} alt="" width={44} height={44} className="rounded-[10px] lg:hidden" />
+      <span className="absolute inset-0 hidden lg:block">
+        <ProjectPreview project={project} locale={locale} alt="" sizes="176px" />
+      </span>
+    </>
   );
 }
 
 function ProjectDetails({ project, locale }: ProjectProps) {
   const dictionary = getDictionary(locale);
-  const highlights = project.highlights[locale];
+  const t = dictionary.projects;
 
   return (
-    <>
-      <div className="overflow-hidden rounded-lg border border-line leading-0">
-        <ProjectPreview project={project} locale={locale} sizes="(min-width: 768px) 512px, 100vw" />
+    <div className="grid content-start gap-6 md:grid-cols-2 md:gap-12">
+      <div>
+        <div className="flex items-baseline justify-between gap-4">
+          <h3 className="text-2xl font-medium tracking-[-0.02em]">{project.title}</h3>
+          <span className="text-sm text-secondary tabular-nums">{project.year}</span>
+        </div>
+        <p className="mt-2">{project.summary[locale]}</p>
+        <div className="mt-4">
+          <TagList items={project.stack} label={dictionary.techStack} />
+        </div>
+        <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {getProjectLinks(project, locale).map(({ href, label }, index) => {
+            const isMain = index === 0;
+            return (
+              <ExternalLink
+                key={href}
+                href={href}
+                aria-label={t.linkLabel(label, project.title)}
+                className={
+                  isMain
+                    ? "btn-primary"
+                    : "flex h-11 items-center gap-1 text-sm font-medium text-secondary transition-colors hover:text-main"
+                }
+              >
+                {label}
+                {!isMain && <FiArrowUpRight aria-hidden size={16} />}
+              </ExternalLink>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-6 max-h-[35vh] overflow-y-auto pr-2 text-[15px]/relaxed scrollbar-subtle md:max-h-[40vh]">
-        <p>{project.summary[locale]}</p>
-        {highlights.length > 0 && <DashList items={highlights} className="mt-4" />}
+      <div className="text-sm/relaxed text-secondary">
+        <ul className="space-y-2.5">
+          {project.highlights[locale].map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
         {project.team && (
-          <p className="mt-4 text-sm text-secondary">
-            {dictionary.projects.developers}
-            {" · "}
+          <p className="mt-4">
+            {t.developers}{" "}
             {project.team.map(({ name, linkedin }, index) => (
               <span key={name}>
                 {index > 0 && ", "}
@@ -120,56 +120,93 @@ function ProjectDetails({ project, locale }: ProjectProps) {
           </p>
         )}
       </div>
-
-      <div className="mt-6">
-        <TagList items={project.stack} label={dictionary.techStack} />
-      </div>
-
-      <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-line pt-6">
-        {getProjectLinks(project, locale).map(({ href, label, title, icon: Icon }) => (
-          <ExternalLink
-            key={href}
-            href={href}
-            title={title}
-            className="flex h-9 items-center gap-2 rounded-lg border border-line px-3 text-sm transition-colors hover:bg-raised"
-          >
-            <Icon aria-hidden size={16} strokeWidth={1.75} className="text-secondary" /> {label}
-          </ExternalLink>
-        ))}
-        <span className="ml-auto font-mono text-xs text-secondary tabular-nums">{project.year}</span>
-      </div>
-    </>
+    </div>
   );
 }
 
 export default function Projects({ locale }: { locale: Locale }) {
-  const dictionary = getDictionary(locale);
-  const t = dictionary.projects;
-  const [selected, setSelected] = useState<Project | null>(null);
-  const closeModal = useCallback(() => setSelected(null), []);
+  const t = getDictionary(locale).projects;
+  const id = useId();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const tabId = (project: Project) => `${id}-tab-${project.slug}`;
+  const panelId = (project: Project) => `${id}-panel-${project.slug}`;
+
+  const handleKeyDown = (event: KeyboardEvent) => {
+    const target = getTargetIndex(event.key, selectedIndex);
+    if (target === null) return;
+    event.preventDefault();
+    setSelectedIndex(target);
+    tabRefs.current[target]?.focus();
+  };
 
   return (
-    <Section
-      id="projects"
-      title={t.title}
-      subtitle={t.subtitle}
-    >
-      <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            locale={locale}
-            onOpen={() => setSelected(project)}
-          />
-        ))}
-      </div>
+    <Section id="projects" title={t.title} subtitle={t.subtitle}>
+      {/* Les panneaux reprennent les pistes de cette grille (subgrid) : les vignettes se glissent entre
+          le visuel et les détails sur mobile, et à droite du visuel à partir de `md` */}
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[minmax(0,1fr)_88px] lg:grid-cols-[minmax(0,1fr)_176px]">
+        <div
+          role="tablist"
+          aria-label={t.title}
+          onKeyDown={handleKeyDown}
+          className="z-10 col-start-1 row-start-2 grid auto-cols-fr grid-flow-col gap-2.5 md:col-start-2 md:row-start-1 md:auto-cols-auto md:auto-rows-fr md:grid-flow-row md:gap-3"
+        >
+          {projects.map((project, index) => {
+            const isSelected = index === selectedIndex;
+            return (
+              <button
+                key={project.slug}
+                ref={(element) => {
+                  tabRefs.current[index] = element;
+                }}
+                type="button"
+                role="tab"
+                id={tabId(project)}
+                aria-label={project.title}
+                aria-selected={isSelected}
+                aria-controls={panelId(project)}
+                tabIndex={isSelected ? 0 : -1}
+                onClick={() => setSelectedIndex(index)}
+                className={`relative flex h-16 items-center justify-center overflow-hidden rounded-lg border bg-card transition-colors md:h-auto ${
+                  isSelected ? "border-accent ring-1 ring-accent" : "border-line hover:border-field"
+                }`}
+              >
+                <ProjectThumbnail project={project} locale={locale} />
+              </button>
+            );
+          })}
+        </div>
 
-      {selected && (
-        <Modal title={selected.title} closeLabel={dictionary.close} onClose={closeModal}>
-          <ProjectDetails project={selected} locale={locale} />
-        </Modal>
-      )}
+        {projects.map((project, index) => {
+          const isSelected = index === selectedIndex;
+          return (
+            // À partir de `md`, les panneaux inactifs gardent leur place : la hauteur ne change pas d'un projet à l'autre
+            <div
+              key={project.slug}
+              role="tabpanel"
+              id={panelId(project)}
+              aria-labelledby={tabId(project)}
+              aria-hidden={!isSelected}
+              className={`col-start-1 row-span-3 row-start-1 grid grid-cols-subgrid grid-rows-subgrid md:col-span-2 md:col-start-1 md:row-span-2 md:row-start-1 ${
+                isSelected ? "" : "invisible max-md:hidden"
+              }`}
+            >
+              <div className="aspect-2/1 overflow-hidden rounded-xl border border-line bg-raised md:rounded-2xl">
+                <ProjectPreview
+                  project={project}
+                  locale={locale}
+                  alt={t.previewAlt(project.title)}
+                  sizes="(min-width: 1024px) 788px, (min-width: 768px) calc(100vw - 148px), calc(100vw - 48px)"
+                />
+              </div>
+              <div className="row-start-3 pt-3 md:col-span-2 md:row-start-2 md:pt-5">
+                <ProjectDetails project={project} locale={locale} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </Section>
   );
 }

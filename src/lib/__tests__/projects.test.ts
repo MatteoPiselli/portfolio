@@ -1,11 +1,12 @@
 import { projects } from "@/data/projects";
 import { locales } from "@/i18n/config";
-import { getMainLinks, getProjectLinks } from "@/lib/projects";
+import { getProjectLinks } from "@/lib/projects";
 import type { Project } from "@/types";
 
 const baseProject: Project = {
   slug: "test",
   title: "Test",
+  logo: "/test.webp",
   image: { fr: "/test.png", en: "/test-en.png" },
   summary: { fr: "", en: "" },
   highlights: { fr: [], en: [] },
@@ -15,7 +16,7 @@ const baseProject: Project = {
 };
 
 describe("getProjectLinks", () => {
-  it("retourne les liens dans l'ordre front, back, code, site, démo", () => {
+  it("retourne les liens dans l'ordre démo, site, front, back, code", () => {
     const links = getProjectLinks({
       ...baseProject,
       links: {
@@ -26,28 +27,17 @@ describe("getProjectLinks", () => {
         repoFront: "https://f",
       },
     }, "fr");
-    expect(links.map((link) => link.label)).toEqual(["Front", "Back", "Code", "Site", "Démo"]);
+    expect(links.map((link) => link.label)).toEqual(["Voir la démo", "Voir le site", "Code front", "Code back", "Voir le code"]);
   });
 
   it("ignore les liens absents", () => {
     expect(getProjectLinks(baseProject, "fr")).toEqual([]);
     expect(getProjectLinks({ ...baseProject, links: { site: "https://s" } }, "fr")).toHaveLength(1);
   });
-});
-
-describe("getMainLinks", () => {
-  const labels = (links: Project["links"]) =>
-    getMainLinks({ ...baseProject, links }, "fr").map((link) => link.label);
-
-  it("met en avant le site et la démo, sans les liens vers le code", () => {
-    expect(labels({ repo: "https://c", site: "https://s", demo: { fr: "https://d", en: "https://d-en" } })).toEqual(["Site", "Démo"]);
-    expect(labels({ demo: { fr: "https://d", en: "https://d-en" } })).toEqual(["Démo"]);
-    expect(labels({ repo: "https://c" })).toEqual([]);
-  });
 
   it("renvoie le libellé et la vidéo de la langue demandée", () => {
     const project = { ...baseProject, links: { demo: { fr: "https://d", en: "https://d-en" } } };
-    expect(getMainLinks(project, "en")).toMatchObject([{ label: "Demo", href: "https://d-en" }]);
+    expect(getProjectLinks(project, "en")).toEqual([{ label: "Watch the demo", href: "https://d-en" }]);
   });
 });
 
