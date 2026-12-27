@@ -16,18 +16,15 @@ const baseProject: Project = {
 };
 
 describe("getProjectLinks", () => {
-  it("retourne les liens dans l'ordre démo, site, front, back, code", () => {
+  it("retourne les liens dans l'ordre démo, site", () => {
     const links = getProjectLinks({
       ...baseProject,
       links: {
         demo: { fr: "https://d", en: "https://d-en" },
         site: "https://s",
-        repo: "https://c",
-        repoBack: "https://b",
-        repoFront: "https://f",
       },
     }, "fr");
-    expect(links.map((link) => link.label)).toEqual(["Voir la démo", "Voir le site", "Code front", "Code back", "Voir le code"]);
+    expect(links.map((link) => link.label)).toEqual(["Voir la démo", "Voir le site"]);
   });
 
   it("ignore les liens absents", () => {
@@ -47,12 +44,10 @@ describe("données des projets", () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 
-  it("ont tous au moins un lien en https", () => {
+  it("ont des liens en https", () => {
     for (const locale of locales) {
       for (const project of projects) {
-        const links = getProjectLinks(project, locale);
-        expect(links.length).toBeGreaterThan(0);
-        for (const { href } of links) expect(href).toMatch(/^https:\/\//);
+        for (const { href } of getProjectLinks(project, locale)) expect(href).toMatch(/^https:\/\//);
       }
     }
   });

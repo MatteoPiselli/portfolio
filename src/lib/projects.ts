@@ -7,15 +7,12 @@ interface ProjectLinkItem {
   label: string;
 }
 
-/** Liens d'un projet, du plus parlant au plus technique : démo, site, puis code. */
+/** Liens d'un projet : la démo, puis le site. */
 export function getProjectLinks({ links }: Project, locale: Locale): ProjectLinkItem[] {
   const labels = getDictionary(locale).projects.links;
   const items = [
     { href: links.demo?.[locale], label: labels.demo },
     { href: links.site, label: labels.site },
-    { href: links.repoFront, label: labels.repoFront },
-    { href: links.repoBack, label: labels.repoBack },
-    { href: links.repo, label: labels.repo },
   ];
   return items.filter((item): item is ProjectLinkItem => Boolean(item.href));
 }

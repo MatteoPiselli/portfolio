@@ -506,3 +506,14 @@ Matteo a choisi la maquette « La vitrine » : un grand visuel, quatre vignettes
 ## Bilan
 
 - Phrase composée en Outfit SemiBold, noir sur crème `#FFF8E1`, comme dans l'app. Taille et position proches des visuels de SummonerFinder.gg et d'Unimap+
+
+# Retrait des dépôts GitHub des projets (27/12/2026)
+
+- [x] Liens front, back et code retirés des données, des types et des libellés
+- [x] Tests et README mis à jour
+- [x] Lint, typecheck, tests, build, rendu vérifié
+
+## Bilan
+
+- Restent la démo et le site. Portfolio n'avait que son dépôt : sa fiche n'a plus de bouton
+- Le lien vers le profil GitHub (en-tête, pied de page) est conservé

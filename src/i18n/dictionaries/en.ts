@@ -37,9 +37,6 @@ export const en: Dictionary = {
     links: {
       demo: "Watch the demo",
       site: "Visit the site",
-      repoFront: "Frontend code",
-      repoBack: "Backend code",
-      repo: "View the code",
     },
   },
   experiences: {
