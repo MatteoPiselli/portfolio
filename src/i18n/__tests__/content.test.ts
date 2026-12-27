@@ -37,7 +37,7 @@ describe("contenu dans les deux langues", () => {
   });
 
   it("a un fichier pour chaque image de projet", () => {
-    for (const path of projects.flatMap(({ image }) => strings(image))) {
+    for (const path of projects.flatMap(({ image, logo }) => [logo, ...strings(image)])) {
       expect(existsSync(join(process.cwd(), "public", path))).toBe(true);
     }
   });

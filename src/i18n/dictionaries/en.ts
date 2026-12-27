@@ -13,7 +13,6 @@ export const en: Dictionary = {
     toDark: "Switch to dark theme",
   },
   scrollToTop: "Back to top",
-  close: "Close",
   techStack: "Tech stack",
   hero: {
     eyebrow: "Full-stack developer · web and mobile",
@@ -32,17 +31,15 @@ export const en: Dictionary = {
   projects: {
     title: "Projects",
     subtitle: "Two web apps and two mobile apps",
-    mobileApp: "Mobile app",
-    more: "Learn more",
-    developers: "Developers",
+    developers: "Developers:",
     previewAlt: (project) => `Preview of ${project}`,
     linkLabel: (link, project) => `${link}: ${project}`,
     links: {
-      site: { label: "Site", title: "Visit the site" },
-      demo: { label: "Demo", title: "Watch the demo video" },
-      repoFront: { label: "Front", title: "View the frontend code on GitHub" },
-      repoBack: { label: "Back", title: "View the backend code on GitHub" },
-      repo: { label: "Code", title: "View the code on GitHub" },
+      demo: "Watch the demo",
+      site: "Visit the site",
+      repoFront: "Frontend code",
+      repoBack: "Backend code",
+      repo: "View the code",
     },
   },
   experiences: {

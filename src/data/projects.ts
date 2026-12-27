@@ -4,6 +4,7 @@ export const projects: Project[] = [
   {
     slug: "kollek",
     title: "Kollek",
+    logo: "/projets/logos/kollek.webp",
     // Logo sans texte à traduire : même image dans les deux langues
     image: { fr: "/projets/kollek.png", en: "/projets/kollek.png" },
     links: {
@@ -48,8 +49,8 @@ export const projects: Project[] = [
   {
     slug: "summoner-finder",
     title: "SummonerFinder.gg",
+    logo: "/projets/logos/summoner-finder.webp",
     image: { fr: "/projets/summoner-finder.png", en: "/projets/summoner-finder-en.png" },
-    domain: "leagueoflegends-api-frontend.vercel.app",
     links: {
       repoFront: "https://github.com/MatteoPiselli/leagueoflegends-api-frontend",
       repoBack: "https://github.com/MatteoPiselli/leagueoflegends-api-backend",
@@ -65,7 +66,7 @@ export const projects: Project[] = [
     },
     highlights: {
       fr: [
-        "Recherche d'un joueur du serveur EUW par Riot ID : classement, champions les plus joués et derniers matchs, avec le détail des dix joueurs.",
+        "Recherche d'un joueur du serveur EUW par Riot ID\u00a0: classement, champions les plus joués et derniers matchs, avec le détail des dix joueurs.",
         "Accès sur invitation avec un compte Discord. Les demandes arrivent dans une page d'administration.",
         "API REST en Node.js/Express, appelée uniquement par le serveur Next.js. MongoDB garde les réponses de Riot et une file d'attente respecte les limites de la clé.",
         "Calendrier et résultats esport lus sur Leaguepedia.",
@@ -97,6 +98,7 @@ export const projects: Project[] = [
   {
     slug: "unimap",
     title: "Unimap+",
+    logo: "/projets/logos/unimap.webp",
     image: { fr: "/projets/unimap.png", en: "/projets/unimap-en.png" },
     links: {
       repoFront: "https://github.com/Myl-W/Unimap-frontend",
@@ -153,11 +155,12 @@ export const projects: Project[] = [
   {
     slug: "portfolio",
     title: "Portfolio",
+    logo: "/projets/logos/portfolio.webp",
+    // Le thème opposé à celui de la page : la capture se détache du fond et montre l'autre thème
     image: {
-      fr: { light: "/projets/portfolio-white.png", dark: "/projets/portfolio-black.png" },
-      en: { light: "/projets/portfolio-white-en.png", dark: "/projets/portfolio-black-en.png" },
+      fr: { light: "/projets/portfolio-black.png", dark: "/projets/portfolio-white.png" },
+      en: { light: "/projets/portfolio-black-en.png", dark: "/projets/portfolio-white-en.png" },
     },
-    domain: "matteopiselli.dev",
     links: {
       repo: "https://github.com/MatteoPiselli/portfolio",
     },

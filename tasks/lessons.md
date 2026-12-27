@@ -61,3 +61,7 @@
 ## Périmètre d'une fonctionnalité
 - Pour la version anglaise, j'avais mis les vidéos de démo et les captures hors périmètre dans le plan. Matteo a demandé de les faire aussi.
   Règle : traduire le site, c'est traduire tout ce que le visiteur voit, images et vidéos comprises. Si une partie semble coûteuse, poser la question avant de l'exclure du plan.
+
+## Section projets
+- Sur quatre maquettes (tranches, index, couches, affiches), Matteo n'a gardé que les tranches et a demandé d'autres modèles accordés professionnellement au portfolio.
+  Règle : pour cette section, montrer les quatre projets d'un coup d'œil et ouvrir les détails sur place. Partir des composants du site (panneau `bg-card`, filets `line`, boutons, étiquettes) et réserver les couleurs de marque à de petites surfaces.

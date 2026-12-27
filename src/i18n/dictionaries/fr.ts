@@ -12,7 +12,6 @@ export const fr = {
     toDark: "Passer en thème sombre",
   },
   scrollToTop: "Remonter en haut de la page",
-  close: "Fermer",
   techStack: "Stack technique",
   hero: {
     eyebrow: "Développeur full stack · web et mobile",
@@ -31,18 +30,16 @@ export const fr = {
   projects: {
     title: "Projets",
     subtitle: "Deux applications web et deux applications mobiles",
-    mobileApp: "Application mobile",
-    more: "En savoir plus",
-    developers: "Développeurs",
+    developers: "Développeurs\u00a0:",
     previewAlt: (project: string) => `Aperçu de ${project}`,
     /** Nom d'un lien pour les lecteurs d'écran, avec le projet concerné. */
     linkLabel: (link: string, project: string) => `${link} : ${project}`,
     links: {
-      site: { label: "Site", title: "Voir le site" },
-      demo: { label: "Démo", title: "Voir la vidéo de démo" },
-      repoFront: { label: "Front", title: "Voir le code Frontend sur GitHub" },
-      repoBack: { label: "Back", title: "Voir le code Backend sur GitHub" },
-      repo: { label: "Code", title: "Voir le code sur GitHub" },
+      demo: "Voir la démo",
+      site: "Voir le site",
+      repoFront: "Code front",
+      repoBack: "Code back",
+      repo: "Voir le code",
     },
   },
   experiences: {

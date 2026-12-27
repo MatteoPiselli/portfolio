@@ -479,3 +479,21 @@ Le GitHub est en anglais, le site n'était qu'en français. Décision de Matteo 
 - La page 404 est celle de Next.js. Elle suit le thème du système, faute de layout racine commun
 - /simplify : lien simple au lieu de `next/link` pour changer de langue (12 Ko préchargés pour rien), `RootDocument` rangé dans `src/app`
 - /security-review : aucune vulnérabilité
+
+# Vitrine des projets (27/12/2026)
+
+Matteo a choisi la maquette « La vitrine » : un grand visuel, quatre vignettes et les détails dessous, à la place des cartes et de la modale.
+
+- [x] Section réécrite avec des onglets accessibles (flèches, Début, Fin), une seule structure pour mobile et ordinateur
+- [x] Logos carrés pour les vignettes sur mobile et tablette, visuel du portfolio dans le thème opposé
+- [x] Libellés des liens en français et en anglais, démo en premier
+- [x] Modale, verrou de défilement et `tailwind-scrollbar` retirés
+- [x] Lint, typecheck, tests, build
+- [x] Rendu vérifié à 390, 768, 1024 et 1280 px, dans les deux thèmes et les deux langues
+
+## Bilan
+
+- /simplify : captures du portfolio recadrées en 2:1 (1840 × 920), vignettes qui suivent le nombre de projets, placement regroupé dans la section
+- Les textes des quatre projets sont dans le HTML de la page. Avant, les points clés n'apparaissaient qu'à l'ouverture de la modale
+- À partir de 768 px, la section garde la même hauteur d'un projet à l'autre
+- `md:row-span-2` écrase `row-start-1` (Tailwind écrit `grid-row` en entier) : il faut répéter `md:row-start-1`. Les tests ne voient pas ce défaut, seul le navigateur le montre

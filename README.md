@@ -12,7 +12,7 @@ This project highlights my skills, projects and professional experiences through
 
 - **Presentation**: "About me" section with photo and description.
 - **Stack**: Skills sorted by categories (Frontend, Backend, Mobile, Design...).
-- **Projects**: Interactive cards with links to GitHub repositories and deployed sites, details in an accessible pop-up (Escape to close).
+- **Projects**: Large preview with four thumbnails to switch projects (mouse, touch or arrow keys), with links to demos, deployed sites and GitHub repositories.
 - **Experiences**: My professional experiences.
 - **Contact**: Form connected to Formspree, with client-side validation.
 - **Two languages**: French on `/`, English on `/en`, both static, with `hreflang` links.
@@ -40,10 +40,10 @@ src/
   components/
     layout/            NavBar, Footer
     sections/          Hero, Skills, Projects, Experiences, Contact
-    ui/                Reusable pieces: Modal, ThemeToggle, SocialLinks, ThemedImage…
+    ui/                Reusable pieces: ThemeToggle, SocialLinks, ThemedImage…
   data/                Site content: projects, experiences, skills, links
   i18n/                Languages and interface text (dictionaries/fr.ts, dictionaries/en.ts)
-  hooks/               useTheme, useScrollVisibility, useLockBodyScroll
+  hooks/               useTheme, useScrollVisibility
   lib/                 Logic without UI: form validation, project links, SEO metadata, theme constants
   types/               Shared TypeScript types
 public/                Static images and resources
