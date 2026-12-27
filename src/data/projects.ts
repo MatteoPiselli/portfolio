@@ -5,8 +5,7 @@ export const projects: Project[] = [
     slug: "kollek",
     title: "Kollek",
     logo: "/projets/logos/kollek.webp",
-    // Logo sans texte à traduire : même image dans les deux langues
-    image: { fr: "/projets/kollek.png", en: "/projets/kollek.png" },
+    image: { fr: "/projets/kollek.png", en: "/projets/kollek-en.png" },
     links: {
       demo: {
         fr: "https://res.cloudinary.com/da72rixci/video/upload/f_auto,q_auto/v1797865655/kollek-demo_kpjzio.mp4",
